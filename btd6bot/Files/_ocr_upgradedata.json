@@ -1566,5 +1566,65 @@
     "beast x-x-5": [
       "pouakai",
       0.5
+    ],
+    "scrapper 1-x-x": [
+        "suckier",
+        0.5
+    ],
+    "scrapper 2-x-x": [
+        "heavy duty suction",
+        0.5
+    ],
+    "scrapper 3-x-x": [
+        "xenofitted bloonchipper",
+        0.5
+    ],
+    "scrapper 4-x-x": [
+        "super warp funnel",
+        0.5
+    ],
+    "scrapper 5-x-x": [
+        "omni-scrapper",
+        0.5
+    ],
+    "scrapper x-1-x": [
+        "wider maw",
+        0.5
+    ],
+    "scrapper x-2-x": [
+        "metal muncher",
+        0.5
+    ],
+    "scrapper x-3-x": [
+        "scrap chomper",
+        0.5
+    ],
+    "scrapper x-4-x": [
+        "scrap belcher",
+        0.5
+    ],
+    "scrapper x-5-x": [
+        "molten maw",
+        0.5
+    ],
+    "scrapper x-x-1": [
+        "long range suck",
+        0.5
+    ],
+    "scrapper x-x-2": [
+        "larger capacity",
+        0.5
+    ],
+    "scrapper x-x-3": [
+        "all-terrain vac",
+        0.5
+    ],
+    "scrapper x-x-4": [
+        "red-activared grind engine",
+        0.5
+    ],
+    "scrapper x-x-5": [
+        "roving intrument of termination",
+        0.5
     ]
-  }
+}

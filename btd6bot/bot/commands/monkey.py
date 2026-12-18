@@ -129,6 +129,7 @@ class Monkey:
         "village",
         "engineer",
         "beast",
+        "scrapper",
         "hero",  # hero
     )
     _MONKEY_SPECIAL_NAMES = "ace_wing"
@@ -324,6 +325,8 @@ class Monkey:
                 return hotkeys["engineer monkey"]
             case "beast":
                 return hotkeys["beast handler"]
+            case "scrapper":
+                return hotkeys["bloonscrapper"]
 
         cprint("HOTKEY NOT FOUND")
         return "Error"
@@ -710,6 +713,69 @@ class Monkey:
                                 kb_mouse.kb_input(hotkeys["target change"], 1)
                     case _:
                         return self._name, target
+            case "skywarden":
+                if int(self._upgrade_path[2]) >= 2:
+                    match target:
+                        case "first":
+                            match current:
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                case "target":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                        case "last":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                case "target":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                        case "close":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                case "target":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                        case "strong":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                case "target":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                        case "target":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                    if x is not None and y is not None:
+                                        self._change_target_special(1, x, y)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                    if x is not None and y is not None:
+                                        self._change_target_special(1, x, y)
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                    if x is not None and y is not None:
+                                        self._change_target_special(1, x, y)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                    if x is not None and y is not None:
+                                        self._change_target_special(1, x, y)
+                        case _:
+                            return self._name, target
             case "spike":
                 match target:
                     case "normal":
@@ -766,6 +832,43 @@ class Monkey:
                                 kb_mouse.kb_input(hotkeys["target change"], 2)
                     case _:
                         return self._name, target
+            case "scrapper":
+                if int(self._upgrade_path[4]) >= 3:  # "patrol points" is disabled for bloonscrapper x-x-3+ upgrades
+                    match target:
+                        case "first":
+                            match current:
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                        case "last":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                        case "close":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                                case "strong":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target change"], 1)
+                        case "strong":
+                            match current:
+                                case "first":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 1)
+                                case "last":
+                                    kb_mouse.kb_input(hotkeys["target reverse"], 2)
+                                case "close":
+                                    kb_mouse.kb_input(hotkeys["target change"], 2)
+                else:
+                    return self._normal_targeting(current, target)
             case _:
                 return self._normal_targeting(current, target)
 
