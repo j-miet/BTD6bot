@@ -1,4 +1,4 @@
-# Supported game plans (Last updated 2026-10-29)
+# Supported game plans (Last updated 2026-12-18)
 
 - this list is auto-updated using ``scripts/update_plans.py``
 - all implemented plans are listed. Each game mode includes
@@ -75,6 +75,7 @@
 - [Resort](#resort)
 - [Sanctuary](#sanctuary)
 - [Scrapyard](#scrapyard)
+- [Scrapyard Derby](#scrapyard-derby)
 - [Ship Capture](#ship-capture)
 - [Skates](#skates)
 - [Skull Tweak](#skull-tweak)
@@ -1711,6 +1712,22 @@
 ### Scrapyard
 - Hard
 	- [Chimps](btd6bot/plans/scrapyardHardChimps.py)
+
+			[Hero] Sauda
+			[Monkey Knowledge] -
+			-------------------------------------------------------------
+			===Monkeys & upgrades required===
+			glue 0-2-4
+			
+			sniper 4-2-0
+			heli 5-0-5
+			
+			village 2-3-0
+			_______________________________________
+			
+### Scrapyard Derby
+- Hard
+	- [Chimps](btd6bot/plans/scrapyard_derbyHardChimps.py)
 
 			[Hero] Sauda
 			[Monkey Knowledge] -
