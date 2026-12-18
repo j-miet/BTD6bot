@@ -15,7 +15,7 @@ from utils import plan_data
 class QueueModeWindow:
     """Gui window where user can modify current list of queued plans.
 
-    Queue data is stored in 'Files/text files/queue_list.txt'.
+    Queue data is stored in 'Files/text_files/queue_list.txt'.
     """
 
     def __init__(self) -> None:

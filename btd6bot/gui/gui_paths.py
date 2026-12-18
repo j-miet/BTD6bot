@@ -19,8 +19,8 @@ GUIHOTKEYS_PATH = FILES_PATH / "guihotkeys.json"
 """Gui hotkeys data path."""
 MAP_IMAGES_PATH = FILES_PATH / "map images"
 """File path to map images."""
-TEXT_FILES_PATH = FILES_PATH / "text files"
-"""File path to gui text files. These store gui static data like Readme and also mutable data which 
+TEXT_FILES_PATH = FILES_PATH / "text_files"
+"""File path to gui text_files. These store gui static data like Readme and also mutable data which 
     can be modified and saved through gui functions."""
 
 QUEUE_LIST_PATH = TEXT_FILES_PATH / "queue_list.txt"

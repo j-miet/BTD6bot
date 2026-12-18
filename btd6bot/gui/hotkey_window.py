@@ -23,7 +23,7 @@ if TYPE_CHECKING:
 class HotkeyWindow:
     """Handles reading and updating of hotkey settings.
 
-    Text is both read and written to a text file ./text files/help.txt.
+    Text is both read and written to a text file ./text_files/help.txt.
     A separate Toplevel object is created so that other tkinter widgets can be placed inside it.
 
     Attributes:
