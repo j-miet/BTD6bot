@@ -690,10 +690,10 @@ class SettingsWindow:
             w = int(width)
             height = self.resolution_height_entry.get()
             h = int(height)
-            native = pyautogui.size()
-            if (1 <= w <= native[0] + 1 and 1 <= h < native[1] + 1) or (
-                1 <= w < native[0] + 1 and 1 <= h <= native[1] + 1
-            ):
+
+            # can enter width/height values higher than monitor base values; probably not very useful for casual users
+            # but this helps a lot with testing higher resolutions e.g. via Nvidia DSR.
+            if (w >= 1 and h >= 1):
                 val = width + " x " + height
                 with open(gui_paths.FILES_PATH / "bot_vars.json") as f:
                     bot_vars_dict: dict[str, Any] = json.load(f)

@@ -134,6 +134,9 @@ class Monkey:
     )
     _MONKEY_SPECIAL_NAMES = "ace_wing"
 
+    CLICK_OFFSETS = [(0, 0), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, 1)]
+    CLICK_OFFLEN: int = len(CLICK_OFFSETS)
+
     _wingmonkey: bool = False
     _elite_sniper: bool = False
 
@@ -1133,6 +1136,11 @@ class Monkey:
                 dprint(f"[Debug] Failed to place {self._name.capitalize()} at ({self._pos_x}, {self._pos_y})")
                 return
 
+            # TODO improve placement detection by adding two separate modes: 
+            # - one focuses on confirming (so essentiallythe first_check block only)
+            # - another is the current system which handles placement error on lag spikes, but is bad for placement
+            # confirmation for precise coordinate positions. Especially useful for upcoming offset-based placement
+            # algorithm for resolution above 1920x1080.
             if first_check:
                 first_check = False
                 kb_mouse.kb_input(self._get_hotkey())
@@ -1163,11 +1171,12 @@ class Monkey:
                 kb_mouse.press_esc()
                 cprint(f"{self._name.capitalize()} placed.")
                 return
+
             # previous "if first_check" and this combined should prevent erroneous placement loop if a lag spike occurs
             # after placing a tower, but bot fails to verify the placement
-            if not first_check:
-                kb_mouse.kb_input(self._get_hotkey())
-                kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
+            # it also serves as the 'get tower and place it' loop after first attempt.
+            kb_mouse.kb_input(self._get_hotkey())
+            kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
 
     def special(
         self,

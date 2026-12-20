@@ -92,7 +92,10 @@ class ScreenRes:
 
 
 def pixel_position(
-    xy: tuple[float | None, float | None], ignore_windowed: bool = False, shifted: bool = False
+    xy: tuple[float | None, float | None], 
+    ignore_windowed: bool = False, 
+    shifted: bool = False,
+    offset: tuple[int, int] = (0, 0)
 ) -> tuple[int, int]:
     """Reverts coordinate scalars back to pixel coordinates of user's display resolution.
 
@@ -109,55 +112,62 @@ def pixel_position(
         x: int
         y: int
         if ignore_windowed:
-            x, y = round(ScreenRes.BASE_RES[0] * xy[0]), round(ScreenRes.BASE_RES[1] * xy[1])
+            x, y = ScreenRes.BASE_RES[0] * xy[0], ScreenRes.BASE_RES[1] * xy[1]
         elif _maindata.maindata["bot_vars"]["windowed"]:
             if ScreenRes.get_winpos_status() == "auto" and sys.platform == "win32":
                 # if OS is Windows bot can automatically get window location
                 winrect = win32gui.GetWindowRect(ScreenRes._phandle)
                 ScreenRes.update_winpos(winrect[0], winrect[1])
+
             if ScreenRes.get_winpos_status() in ("custom", "auto") and not (
                 _maindata.maindata["bot_vars"]["check_ingame_resolution"] and shifted
             ):
-                x = round(ScreenRes._win_w + ScreenRes._width * xy[0])
-                y = round(ScreenRes._win_h + ScreenRes._height * xy[1])
+                x = ScreenRes._win_w + ScreenRes._width * xy[0]
+                y = ScreenRes._win_h + ScreenRes._height * xy[1]
             elif (
                 ScreenRes.get_winpos_status() in ("custom", "auto")
                 and _maindata.maindata["bot_vars"]["check_ingame_resolution"]
                 and shifted
             ):
-                x = round(ScreenRes._win_w + ScreenRes._w_shift + (ScreenRes._width - 2 * ScreenRes._w_shift) * xy[0])
-                y = round(ScreenRes._win_h + ScreenRes._h_shift + (ScreenRes._height - 2 * ScreenRes._h_shift) * xy[1])
+                x = ScreenRes._win_w + ScreenRes._w_shift + (ScreenRes._width - 2 * ScreenRes._w_shift) * xy[0]
+                y = ScreenRes._win_h + ScreenRes._h_shift + (ScreenRes._height - 2 * ScreenRes._h_shift) * xy[1]
             elif (
                 ScreenRes.get_winpos_status() == "centered"
                 and _maindata.maindata["bot_vars"]["check_ingame_resolution"]
                 and shifted
             ):
-                x = round(
+                x = (
                     (ScreenRes.BASE_RES[0] - ScreenRes._width) / 2
                     + ScreenRes._w_shift
                     + (ScreenRes._width - 2 * ScreenRes._w_shift) * xy[0]
                 )
-                y = round(
+                y = (
                     (ScreenRes.BASE_RES[1] - ScreenRes._height) / 2
                     + ScreenRes._h_shift
                     + (ScreenRes._height - 2 * ScreenRes._h_shift) * xy[1]
                 )
             else:  # window position centered and coordinates not shifted
-                x = round((ScreenRes.BASE_RES[0] - ScreenRes._width) / 2 + ScreenRes._width * xy[0])
-                y = round((ScreenRes.BASE_RES[1] - ScreenRes._height) / 2 + ScreenRes._height * xy[1])
+                x = (ScreenRes.BASE_RES[0] - ScreenRes._width) / 2 + ScreenRes._width * xy[0]
+                y = (ScreenRes.BASE_RES[1] - ScreenRes._height) / 2 + ScreenRes._height * xy[1]
         else:
             if _maindata.maindata["bot_vars"]["check_ingame_resolution"] and shifted:
-                x = round((ScreenRes._width - 2 * ScreenRes._w_shift) * xy[0] + ScreenRes._w_shift)
-                y = round((ScreenRes._height - 2 * ScreenRes._h_shift) * xy[1] + ScreenRes._h_shift)
+                x = (ScreenRes._width - 2 * ScreenRes._w_shift) * xy[0] + ScreenRes._w_shift
+                y = (ScreenRes._height - 2 * ScreenRes._h_shift) * xy[1] + ScreenRes._h_shift
             else:
-                x, y = round(ScreenRes._width * xy[0]), round(ScreenRes._height * xy[1])
-        return x, y
+                x, y = ScreenRes._width * xy[0], ScreenRes._height * xy[1]
+
+        return round(x), round(y)
+
     cprint("Error with converting scalars to pixels.")
     return -1, -1
 
 
 def click(
-    pos: tuple[float | None, float | None], clicks: int = 1, ignore_windowed: bool = False, shifted: bool = False
+    pos: tuple[float | None, float | None], 
+    clicks: int = 1, 
+    ignore_windowed: bool = False, 
+    shifted: bool = False,
+    offset: tuple[int, int] = (0, 0)
 ) -> None:
     """Left-clicks mouse at a desired coordinate. Converts scalar coordinates to pixel coordinates to find position.
 
@@ -173,7 +183,7 @@ def click(
         for _ in range(clicks):
             time.sleep(0.1)
             old_X, old_Y = pyautogui.position()
-            new_X, new_Y = pixel_position((pos[0], pos[1]), ignore_windowed, shifted)
+            new_X, new_Y = pixel_position((pos[0], pos[1]), ignore_windowed, shifted, offset)
             pyautogui.moveTo(new_X, new_Y)
             pyautogui.click(new_X, new_Y)
             pyautogui.moveTo(old_X, old_Y)
