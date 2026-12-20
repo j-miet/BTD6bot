@@ -53,7 +53,9 @@ def play(data):
             forward(1)
             end_round(7)
         elif round == 11:
+            forward(1)
             dart3 = Monkey("dart", 0.4817708333333, 0.525)
+            forward(1)
             wait(5)
             sniper1.target("strong")
             end_round()
@@ -235,7 +237,7 @@ def play(data):
             alch5 = Monkey("alch", 0.4015625, 0.387037037037)
         elif round == 84:
             alch5.upgrade(["1-0-0", "2-0-0", "3-0-0", "3-1-0", "3-2-0"])
-            glue3 = Monkey("glue", 0.303125, 0.2731481481481)
+            glue3 = Monkey("glue", 0.3026041666667, 0.2731481481481)
             ice1 = Monkey("ice", 0.3479166666667, 0.2768518518519)
             tack1 = Monkey("tack", 0.3239583333333, 0.3148148148148)
         elif round == 85:
