@@ -103,6 +103,10 @@
         "value": "73",
         "display": "i"
     },
+    "bloonscrapper": {
+        "value": "98",
+        "display": "<98>"
+    },
     "hero": {
         "value": "85",
         "display": "u"

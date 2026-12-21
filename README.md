@@ -34,9 +34,9 @@ section.
 ---
 #### [Update status]
 
-- Latest version of bot is **1.3.0** which matches BTD6's *Update 57*. 
+- Latest version of bot is **1.4.0** which matches BTD6's *Update 58*. 
 
-    => Release notes can be found [here](https://github.com/j-miet/BTD6bot/releases/tag/v1.3.0)
+    => Release notes can be found [here](https://github.com/j-miet/BTD6bot/releases/tag/v1.4.0)
     - For now, bot is planned to be updated after each major game update. These **updates** are marked as `1.X.0`
     - Sometimes bug fixes, small changes, new plans etc. are added between updates. These  **patches** are marked 
     as `1.X.Y`
@@ -47,7 +47,8 @@ section.
 #### [Supported display resolutions]
 
 - Resolutions with **16:9 aspect ratio are recommended** as bot can easily scale mouse/text locations between 
-similar interfaces.
+similar interfaces. For the absolutely best experience, 1920x1080 is recommended; see the 
+**"Current Issue with placement system"** part below.
 - With ultrawide resolutions, game seems to restrict in-game area into a 16:9 box and extend unused space with border
 texture. With some adjustments bot should work just fine (but this has not been tested). 
 - For an arbitrary aspect ratio, game is likely to add or remove vertical/horizontal border textures and change 
@@ -60,6 +61,33 @@ button/text locations during gameplay. Bot has two solutions for this:
         - for locations: record all static coordinate locations on your current resolution and replace existing custom 
         values: <u>this requires a lot of work</u>
 
+**== Current Issue with placement system ==**  
+Even if you use resolution with 16:9 aspect ratio, it will not guarantee bot works as expected. Problem is that 
+converting to different resolution will always apply a rounding error. This might not matter in majority of cases but if 
+a monkey is positioned pixel-perfectly, even a 1px offset error can move it 1. into wrong position or 2. move it's 
+position inside an area where monkeys cannot be placed.
+
+**-- "Temporary" Fix --**  
+You should try to use 1920x1080 res for hardest chimps plans because they might require high 
+placement precision and original game plans were designed/tested on this setting. So if your monitor uses higher 
+resolution, simply set BTD6 in-game resolution as 1920x1080 + enable custom resolution for bot and set width as 1920, 
+height as 1080. For resolutions below 1920x1080, keep using whatever 16:9 resolution you already had.
+
+For other stuff like casual farming, this shouldn't be an issue really so using different 16:9 resolutions such as 
+2560x1440 is fine.
+
+**-- About the actual fix --**  
+Goal is to fix this before bot version 1.5.0 (which should arrive some time after Game Update 59). However even after 
+the fix, the updated placement system might not be 100% accurate compared to 1920x1080. Problem is: new offset-based 
+placement would be slower on average and current plans would most likely require additional adjustments, some of them 
+complete rewrites. 
+
+Not only this, last time I properly tested all game plans was Update 54 (bot's 1.0.0 release) so chances are some of 
+the existing game plans are outdated anyway, no matter what resolution is used. However, I have no interest in updating 
+all game plans anytime soon: this process gets very repetitive and boring after a while. Also it's very time consuming 
+to verify that harder chimps plans can be completed consistently with minimal retries.
+
+---
 
 #### [OS support]
 
@@ -112,9 +140,9 @@ Linux distribution, then run btd6 + bot in this environment.
 
 There are no major features to be planned for now, but this could change in the future.
 
-Therefore new stuff depends mostly on what features/changes BTD6 does. This usually means:
-- support for new towers/heroes
-- Chimps plans for new maps
+Therefore, new stuff depends mostly on what features/changes BTD6 does. This usually means:
+- Add support for new towers/heroes.
+- Add Chimps plans for new maps.
 
 **Plan file updates:** don't except frequent updates anymore. 
 Thing is, this process was naturally easier to do back when total plan count was smaller, but now that there are 
@@ -1184,9 +1212,21 @@ which use delta matching | substring matching. For example, monkey placements an
 finding current round number uses substring matching.
 
 - **Auto-adjust ocr upgrade data the next time a plan is run**: <u>This was already introduced under
-[first-time setup](#update-resolution-and-enable-ocr-auto-adjust)</u>. Updates all upgrade ocr values based on current
+[first-time setup](#settings-update-resolution-and-enable-ocr-auto-adjust)</u>. Updates all upgrade ocr values based on current
 resolution settings. As bot uses upgrade labels to determine whether is has successfully upgraded a monkey or has to 
-keep on trying, these texts must be as precisely readable as possible. For upgrades, bot has three cases:
+keep on trying, these texts must be as precisely readable as possible. 
+
+    The settings uses following fields:
+    - `res="width"x"height"`; where "width", "height" are based on your own resolution.
+    - `win=0` for fullscreen, `win=1` for windowed.
+    - `winpos=VAL` where VAL can be `centered`, `auto` (Windows OS only) or `X x Y` where X, Y are game window 
+    top-left coordinates. If you use fullscreen (win=1), this value doesn't matter.
+    - `shift=0x0` or some other custom value if you attempt to use a non-16:9 resolution.
+    - `monkeys=all` for all monkeys. Specific names for one or more checks, each separated by a comma `,`.
+        - Example: `monkeys=dart, sniper, super, village`.
+    - `delta=4` is default value to be subtracted from base number on each ocr string's delta. Accepted values are integers on the interval [1, 9]. So for each N the final delta is `DELTA - 0.01*N`. So this value is like an external, static delta value that's applied after the detected ocr value, and produces the final delta value that bot uses.
+
+    For upgrades, bot has three cases:
 
      1. not mixing and accepting similar strings like "sharp shots" & "razor sharp shots",
      2. not accept too weak a string
@@ -1901,7 +1941,7 @@ Use these values when placing a new monkey with `Monkey(name, pos_x, pos_y)` com
 | bomb      | boat          | ninja         | village
 | tack      | ace (**1**)   | alch          | engineer
 | ice       | heli          | druid         | beast
-| glue      | mortar        | mermonkey     |
+| glue      | mortar        | mermonkey     | scrapper
 | desperado | dartling      | skywarden     |
 
 
@@ -1932,16 +1972,19 @@ values which will most likely cause issues.
 Use `target(set_target, x, y, cpos)` to change targeting.
 
 
-| Basic (**1**)     | heli          | ace                   | sniper            | mortar (**4**)| dartling          | spike (**6**)
+| Basic (**1**)     | heli          | ace                   | sniper            | dartling          | skywarden         | spike (**5**)
 |-|-|-|-|-|-|-|
-| "first"           | "lock" (**5**)| "circle"              | "elite" (**3**)   |               | "locked" (**5**)  | "normal"
-| "close"           | "pursuit"     | "infinite"            |                   |               |                   | "set"
-| "last"            |               | "eight"               |                   |               |                   | "close"
-| "strong"          |               | "centered"            |                   |               |                   | "smart"
-|                   |               | "wingmonkey" (**2**)  |                   |               |                   | "automatic"
+| "first"           | "lock" (**4**)| "circle"              | "elite" (**3**)   | "locked" (**4**)  | "target" (**4**)  | "normal"
+| "close"           | "pursuit"     | "infinite"            |                   |                   |                   | "set"
+| "last"            |               | "eight"               |                   |                   |                   | "close"
+| "strong"          |               | "centered"            |                   |                   |                   | "smart"
+|                   |               | "wingmonkey" (**2**)  |                   |                   |                   | "automatic"
+
+**Others**: `mortar` (**6**)
+
 
 **1**: Valid for most monkeys/heroes. Also, `x-x-3+ ice`, `5-x-x` tack and `5-x-x village` can use these.
-- For `x-3+-x super`, use `target_robo` command to control second arm targeting.
+- For `x-3+-x super`, use a special `target_robo` command to control second arm targeting.
 
 **2**: To enable `wingmonkey` mk, first ace must be named `ace_wing` instead of `ace`. This enables a global flag
 to take wingmonkey into account with targeting changes; without the flag enabled, actual target value and bot value are
@@ -1953,21 +1996,22 @@ automatically adjust targeting system around elite targeting. And, when `x-5-x s
 status is reverted back to `False`.  
 After selling bot automatically keeps track of any targeting changes caused by losing elite targeting option.
 
-**4**: Mortars cannot be targeted using `target` command. Use `special(1, x, y)` instead.
-
-**5**: Dartling guns behave a bit differently and require both `target` and `special` commands for (re)targeting. 
+**4**: Certain monkeys, such as dartling guns, behave a bit differently and require both `target` and `special` commands for (re)targeting. 
 Some other monkeys, like `heli` can benefit from this as well.
-- For `dartling`, use `target("locked", x, y)` the first time to set direction. 
-- For `heli`, bot automatically calls `target("lock", x, y)` the first time to set hover position to where helipad 
+- `dartling`: use `target("locked", x, y)` the first time to set direction.
+- `heli`: bot calls `target("lock", x, y)` automatically the first time to set hover position to where helipad 
 was placed.
+- `skywarden`: use `target("target", x, y)` to change `x-2+-x` lighting targeting; coordinates are optional so just `target("target")` is enough for initial placement.
 
-To retarget either of monkeys in their locked state, you must use `special(1, x, y)` instead. This is because bot has 
+To retarget these monkeys in their locked state, you must use `special(1, x, y)` instead. This is because bot has 
 been programmed to require new targeting value to be different from current e.g. you can't set a monkey on `first` 
 if it already has this value. Therefore, when trying set dartling/heli to `locked`/`lock` respectively, same rule 
 applies.
 
-**6**: Requires `x-x-2+ spike`. With `set`, you can set initial location with `target("set", x, y)` and must 
+**5**: Requires `x-x-2+ spike`. With `set`, you can set initial location with `target("set", x, y)` and must 
 use `special(1, x, y)` afterwards.
+
+**6**: Mortars cannot be targeted using `target` command. Use `special(1, x, y)` instead.
 
 
 
@@ -2022,7 +2066,7 @@ So only files you likely need to modify are
     - `commands/hero.py`
 - `Files`
     - `_ocr_upgradedata.json`
-    - `text files/hotkeys.json`
+    - `text_files/hotkeys.json`
     - `custom_locations.json`
 
 
@@ -2069,6 +2113,7 @@ So only files you likely need to modify are
         "village",
         "engineer",
         "beast",
+        "scrapper"
         "hero",  # hero
     )
     ```
@@ -2077,7 +2122,7 @@ So only files you likely need to modify are
 
 2. **Set hotkey**
 
-    1. Open `Files/text files/hotkeys.json` and add a new entry:
+    1. Open `Files/text_files/hotkeys.json` and add a new entry:
 
     ```json
         "test monkey": {

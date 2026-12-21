@@ -7,7 +7,7 @@ on:
     paths:
       - 'btd6bot/plans/**.py'
       - '!btd6bot/plans/_plan_imports.py'
-      - '!btd6bot/plans/__init__.py.py'
+      - '!btd6bot/plans/__init__.py'
       - 'docs/images/**/*.png'
       - 'README.md'
 
@@ -24,7 +24,7 @@ jobs:
           ref: dev
           fetch-depth: 0
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Check if Plans.md was modified
@@ -60,7 +60,7 @@ jobs:
           ref: dev
           fetch-depth: 0
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Check if docs/images was modified
@@ -96,7 +96,7 @@ jobs:
           ref: dev
           fetch-depth: 0
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Check if README.md was modified.

@@ -157,6 +157,8 @@ def _adjust_upg_deltas(check_monkeys: list[str], delta_adjust: int) -> None:
         for name in check_monkeys:
             if name in list(Monkey._MONKEY_NAMES):
                 monkeys.append(name)
+            else:
+                cprint(f"- Monkey '{name}' is not recognized.")
     if monkeys == []:
         return
 

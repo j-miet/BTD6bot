@@ -22,11 +22,11 @@ files/queue_list.txt'.
 
 --HotkeyWindow (hotkey_window)--
 Allows the user to set their bot hotkeys through interface instead of editing any files manually. These keys are then
-updated to 'text files/hotkeys.txt' file to be used later by hotkeys.py module. Displays a help window text read from
-'text files/hotkeyhelp.txt'
+updated to 'text_files/hotkeys.txt' file to be used later by hotkeys.py module. Displays a help window text read from
+'text_files/hotkeyhelp.txt'
 
 --HelpWindow (help window)--
-Opens a help/readme window. Text is loaded from 'text files/help.txt.'
+Opens a help/readme window. Text is loaded from 'text_files/help.txt.'
 
 ---
 

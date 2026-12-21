@@ -9,18 +9,16 @@ on:
       - '!btd6bot/plans/**'
       - '!btd6bot/_ocr_tests/**'
       - 'tests/**'
-
+  workflow_call:
 
 jobs:
   pytest:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dev repository
-        with:
-          ref: dev
         uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Install dependencies
@@ -35,11 +33,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dev repository
-        with:
-          ref: dev
         uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Install dependencies
@@ -54,11 +50,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout dev repository
-        with:
-          ref: dev
         uses: actions/checkout@v4
       - name: Set up Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v5
         with:
           python-version: 3.x
       - name: Install dependencies

@@ -19,7 +19,7 @@ key above numpad produces keycode "111": game shows "NumpadDivide" yet API treat
 
 [Hotkey explanations]
 Most hotkey meanings should be easy to interpret but here's a breakdown:
- 'dart monkey',..., 'beast handler' are monkeys + 'hero' stands, unsurprisingly, for hero.                       
+ 'dart monkey',..., 'bloonscrapper' are monkeys + 'hero' stands, unsurprisingly, for hero.                       
  'upgrade ...' are for the corresponding upgrade paths.  
  'target change' and 'target reverse' change targeting forward and backward, respectively.                        
  'special 1' and 'special 2' are special ability hotkeys. 

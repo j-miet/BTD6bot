@@ -82,7 +82,7 @@ class NoGui:
             cprint("Can't use queue mode while farming mode is enabled.")
             return
 
-        with open(Path(__file__).parent / "Files" / "text files" / "queue_list.txt") as f:
+        with open(Path(__file__).parent / "Files" / "text_files" / "queue_list.txt") as f:
             queued_plans: list[str] = f.readlines()
 
         if len(queued_plans) > 0:
