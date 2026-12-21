@@ -1,0 +1,47 @@
+# == Notes if/when changes are needed ==
+# default_bump: patch (under id: tag) => keeps default versioning as X.Y.Z -> X.Y.Z+1.
+# - Normally triggered with "fix: " in commit message, but because btd6bot is updated only when merging 'dev' into 
+# 'main', this should be the default version protocol.
+# Just remember to use following prefixes in commits for minor, and possible major, versions:
+# - "feat: " for minor versioning (X.Y.Z -> X.Y+1.Z)
+# - "feat!_ " for major versioning (X.Y.Z -> X+1.Y.Z)
+# Example: git commit -m "feat: update version from 1.1.0 to 1.2.0"
+# Highest message in merge determines action: normally this is patching, but adding just a single "feat: ...' message
+# should override all of them and count as minor version. And "feat!: ..." would of course override these.
+
+name: Release
+
+on:
+  push:
+    branches: 
+      - main
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - id: tag
+        uses: mathieudutour/github-tag-action@v6.2
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          default_bump: patch # if needed, can use 'minor', or even 'major', if necessary.
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.new_tag }}
+          generate_release_notes: true
+          files: |
+            _install/win/install.bat
+            _install/other/install.sh
