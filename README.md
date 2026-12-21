@@ -47,7 +47,8 @@ section.
 #### [Supported display resolutions]
 
 - Resolutions with **16:9 aspect ratio are recommended** as bot can easily scale mouse/text locations between 
-similar interfaces.
+similar interfaces. For the absolutely best experience, 1920x1080 is recommended; see the 
+**"Current Issue with placement system"** part below.
 - With ultrawide resolutions, game seems to restrict in-game area into a 16:9 box and extend unused space with border
 texture. With some adjustments bot should work just fine (but this has not been tested). 
 - For an arbitrary aspect ratio, game is likely to add or remove vertical/horizontal border textures and change 
@@ -60,6 +61,33 @@ button/text locations during gameplay. Bot has two solutions for this:
         - for locations: record all static coordinate locations on your current resolution and replace existing custom 
         values: <u>this requires a lot of work</u>
 
+**== Current Issue with placement system ==**  
+Even if you use resolution with 16:9 aspect ratio, it will not guarantee bot works as expected. Problem is that 
+converting to different resolution will always apply a rounding error. This might not matter in majority of cases but if 
+a monkey is positioned pixel-perfectly, even a 1px offset error can move it 1. into wrong position or 2. move it's 
+position inside an area where monkeys cannot be placed.
+
+**-- "Temporary" Fix --**  
+You should try to use 1920x1080 res for hardest chimps plans because they might require high 
+placement precision and original game plans were designed/tested on this setting. So if your monitor uses higher 
+resolution, simply set BTD6 in-game resolution as 1920x1080 + enable custom resolution for bot and set width as 1920, 
+height as 1080. For resolutions below 1920x1080, keep using whatever 16:9 resolution you already had.
+
+For other stuff like casual farming, this shouldn't be an issue really so using different 16:9 resolutions such as 
+2560x1440 is fine.
+
+**-- About the actual fix --**  
+Goal is to fix this before bot version 1.5.0 (which should arrive some time after Game Update 59). However even after 
+the fix, the updated placement system might not be 100% accurate compared to 1920x1080. Problem is: new offset-based 
+placement would be slower on average and current plans would most likely require additional adjustments, some of them 
+complete rewrites. 
+
+Not only this, last time I properly tested all game plans was Update 54 (bot's 1.0.0 release) so chances are some of 
+the existing game plans are outdated anyway, no matter what resolution is used. However, I have no interest in updating 
+all game plans anytime soon: this process gets very repetitive and boring after a while. Also it's very time consuming 
+to verify that harder chimps plans can be completed consistently with minimal retries.
+
+---
 
 #### [OS support]
 
@@ -112,9 +140,9 @@ Linux distribution, then run btd6 + bot in this environment.
 
 There are no major features to be planned for now, but this could change in the future.
 
-Therefore new stuff depends mostly on what features/changes BTD6 does. This usually means:
-- support for new towers/heroes
-- Chimps plans for new maps
+Therefore, new stuff depends mostly on what features/changes BTD6 does. This usually means:
+- Add support for new towers/heroes.
+- Add Chimps plans for new maps.
 
 **Plan file updates:** don't except frequent updates anymore. 
 Thing is, this process was naturally easier to do back when total plan count was smaller, but now that there are 
