@@ -1,4 +1,4 @@
-# Supported game plans (Last updated 2026-12-20)
+# Supported game plans (Last updated 2026-12-21)
 
 - this list is auto-updated using ``scripts/update_plans.py``
 - all implemented plans are listed. Each game mode includes
