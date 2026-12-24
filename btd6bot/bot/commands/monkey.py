@@ -21,6 +21,7 @@ All constants required in Monkey are wrapped under _MonkeyConstants class, which
 """
 
 from __future__ import annotations
+from enum import Enum
 import re
 import time
 
@@ -102,6 +103,23 @@ class Monkey:
         Upgrading 4-2-0 Super to 5-2-0... Upgraded.
     """
 
+    class PlacementMode(Enum):
+        """Enum class for placement modes"""
+
+        DEFAULT = 0
+        """Best for fixed positions (no offset needed). Use this in plans without precise placements as it's much
+        more effective and handle placement error caused by game stuttering. Good for normal use + long-term farming
+        loops."""
+        OFFSET = 1
+        """Placement verification is top priority. Will stop only after it can place the monkey and verify it. 
+        However if game stutters after placement and ocr fails, it cannot recover from already placed monkey. Therefore,
+        use this for plans that will most likely require offsets e.g. harder Chimps plans, or just as a default value
+        because it's more likely to work on untested resolutions. 
+
+        For best outcome, add some way to identify plan's base resolution so this settings can be ignored on native
+        resolution.
+        """
+
     _MONKEY_NAMES = (
         "dart",  # primary
         "boomer",
@@ -134,11 +152,40 @@ class Monkey:
     )
     _MONKEY_SPECIAL_NAMES = "ace_wing"
 
-    CLICK_OFFSETS = [(0, 0), (1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, 1)]
+    # cardinal directions, rotated clockwise.
+    # Order is irrelevant for general use: obviously there's a single optimal offset, but it would need to be recorded
+    # for each position, in each plan, for each different screen resolution.
+    CLICK_OFFSETS = [
+        (1, 0),
+        (1, 1),
+        (0, 1),
+        (-1, 1),
+        (-1, 0),
+        (-1, -1),
+        (0, -1),
+        (1, -1),  # first cycle ends here
+        (2, 0),  # second cycle, doesn't use pure diagonals; only partial ones like (1, 2) & (2, 1)
+        (2, 1),
+        (1, 2),
+        (0, 2),
+        (-1, 2),
+        (-2, 1),
+        (-2, 0),
+        (-1, -2),
+        (-2, -1),
+        (0, -2),
+        (1, -2),
+        (2, -1),
+    ]
     CLICK_OFFLEN: int = len(CLICK_OFFSETS)
 
+    _placement_mode: PlacementMode = PlacementMode.DEFAULT
     _wingmonkey: bool = False
     _elite_sniper: bool = False
+
+    @staticmethod
+    def set_placement_mode(m: PlacementMode) -> None:
+        Monkey._placement_mode = m
 
     def __init__(self, name: str, pos_x: float, pos_y: float, placement_check: bool = True) -> None:
         """Initializes a Monkey by passing it name and position coordinates.
@@ -1108,6 +1155,7 @@ class Monkey:
         first_check: bool = True
         defeat_check: int = 1
         levelup_check: int = 1
+        i: int = 0
 
         cprint(f"Placing {self._name.capitalize()}...", end=" ")
         while not placed:
@@ -1136,18 +1184,23 @@ class Monkey:
                 dprint(f"[Debug] Failed to place {self._name.capitalize()} at ({self._pos_x}, {self._pos_y})")
                 return
 
-            # TODO improve placement detection by adding two separate modes: 
-            # - one focuses on confirming (so essentiallythe first_check block only)
-            # - another is the current system which handles placement error on lag spikes, but is bad for placement
-            # confirmation for precise coordinate positions. Especially useful for upcoming offset-based placement
-            # algorithm for resolution above 1920x1080.
-            if first_check:
-                first_check = False
+            if self._placement_mode == self.PlacementMode.OFFSET:
                 kb_mouse.kb_input(self._get_hotkey())
-                kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True)
-            else:
-                kb_mouse.click((0.999, 0), shifted=True)
-                kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
+                if first_check:  # don't use offset on first click
+                    # cprint("")
+                    kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True)
+                else:
+                    offsets = self.CLICK_OFFSETS[i]
+                    # cprint(f"- offset: ({offsets[0]}, {offsets[1]})")
+                    kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True, offset=offsets)
+            else:  # elif self._placement_mode == self.PlacementMode.DEFAULT:
+                if first_check:
+                    first_check = False
+                    kb_mouse.kb_input(self._get_hotkey())
+                    kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True)
+                else:
+                    kb_mouse.click((0.999, 0), shifted=True)  # deselect hovered monkey
+                    kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
             time.sleep(0.2)
 
             match self._panel_pos:
@@ -1172,11 +1225,22 @@ class Monkey:
                 cprint(f"{self._name.capitalize()} placed.")
                 return
 
+            if self._placement_mode == self.PlacementMode.OFFSET:
+                if not first_check and i < self.CLICK_OFFLEN - 1:
+                    # don't increase i on first check, otherwise index 0 is skipped
+                    i += 1
+                else:
+                    i = 0
+
+                first_check = False
+
             # previous "if first_check" and this combined should prevent erroneous placement loop if a lag spike occurs
             # after placing a tower, but bot fails to verify the placement
             # it also serves as the 'get tower and place it' loop after first attempt.
-            kb_mouse.kb_input(self._get_hotkey())
-            kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
+            if self._placement_mode == self.PlacementMode.DEFAULT:
+                # clicking monkey hotkey will also close currently opened upg panel
+                kb_mouse.kb_input(self._get_hotkey())
+                kb_mouse.click((self._pos_x, self._pos_y), shifted=True)
 
     def special(
         self,

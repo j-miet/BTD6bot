@@ -159,7 +159,7 @@ def get_rounds(difficulty: str, gamemode: str) -> tuple[int, int]:
 
 
 def get_plan_info(plan: str) -> tuple[str, str, str, int, int]:
-    """Returns map name, difficulty, game mode, begin and end rounds, and hero.
+    """Returns map name, difficulty, game mode, begin and end rounds.
 
     Args:
         plan: Current plan.
@@ -181,22 +181,50 @@ def get_plan_info(plan: str) -> tuple[str, str, str, int, int]:
     return (map_name, diff, mode, begin, end)
 
 
-def get_hero_name_from_plan(plan_info: list[str]) -> str:
+def get_hero_name_from_plan(plan_text: list[str]) -> str:
     """Finds hero name from a plan info string.
 
     Args:
-        plan_info: Plan info string.
+        plan_text: Plan file contents as a list of string rows.
 
     Returns:
         Hero name string. Returns '-' if [Hero] is missing from plan documentation.
     """
-    for line in plan_info:
+    for line in plan_text:
         if "[Hero]" in line:
             return line[6:].strip()
     return "-"
 
 
-def plan_run(plan_name: str, plan_module: ModuleType, data: tuple[str, str, str, int, int, str, bool]) -> None:
+def get_recording_res_from_plan(plan_text: list[str]) -> tuple[int, int]:
+    """Finds recording resolution i.e. what screen resolution was used when coordinates were recorded.
+
+    Args:
+        plan_text: Plan file contents as a list of string rows.
+
+    Returns:
+        Integer tuple (x, y) for used resolution.
+        If resolution field starts with "-" prefix or can't be found, return default value (0, 0).
+    """
+    for line in plan_text:
+        if "[Resolution]" in line:
+            res_string: str = line[12:].strip()
+            if res_string.startswith("-"):
+                return (0, 0)
+
+            if len(res_string) > 0 and res_string.find("x") >= 0:
+                res_vals: list[str] = res_string.split("x")
+                x: int = res_vals[0]
+                y: int = res_vals[1]
+                return (x, y)
+
+            break
+    return (0, 0)
+
+
+def plan_run(
+    plan_name: str, plan_module: ModuleType, data: tuple[str, str, str, int, int, str, int, int, bool]
+) -> None:
     """Runs the plan file with given information.
 
     Also handles time recording for round plots.
@@ -205,7 +233,8 @@ def plan_run(plan_name: str, plan_module: ModuleType, data: tuple[str, str, str,
         plan_name: Name of current plan.
         plan_module: Importlib module of current plan.
         data: All information required for a plan. Components in order: map name, difficulty, game mode,
-            begin round, end round, hero name, farming mode status.
+            begin round, end round, hero name, coordinate recording resolution's x and y values, and farming mode
+            status.
     """
     try:
         plan_module.play(data)
@@ -250,6 +279,10 @@ def plan_setup(plan: str, farming: bool = False) -> bool:
     else:
         plan_file_name = plan + ".py"
         with open(pathlib.Path(__file__).parent / "plans" / plan_file_name) as plan_file:
-            plan_info = plan_data.list_format(plan_file.readlines())
-        plan_run(plan, plan_module, (*info, get_hero_name_from_plan(plan_info), False))
+            plan_text = plan_data.list_format(plan_file.readlines())
+        plan_run(
+            plan,
+            plan_module,
+            (*info, get_hero_name_from_plan(plan_text), *get_recording_res_from_plan(plan_text), False),
+        )
     return True
