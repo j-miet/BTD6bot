@@ -10,6 +10,7 @@ import sys
 import time
 
 import pyautogui
+
 if sys.platform != "darwin":
     from pynput import keyboard
 
@@ -25,7 +26,7 @@ from bot.ocr.ocr_reader import OCR_READER
 from bot.ocr.ocr import reset_mss
 from bot.rounds import Rounds
 from bot.times import PauseControl
-from customprint import cprint
+from customprint import cprint, dprint
 
 if TYPE_CHECKING:
     from typing import Any
@@ -38,8 +39,14 @@ MAPSEARCH_LIMIT: float = 5
 
 def _scroll_down_heroes() -> None:
     """Scrolls down hero screen allowing access to more heroes."""
-    pyautogui.moveTo(kb_mouse.pixel_position(get_click("menu", "heroscreen_scroll")))
-    for _ in range(0, 4):
+    kb_mouse.move_cursor(get_click("menu", "heroscreen_scroll"))
+
+    # before move_cursor alone was enough, now the hero scroll panel area must be clicked first, or scrolling won't
+    # do anything.
+    kb_mouse.click(get_click("menu", "heroscreen_scroll"))
+    time.sleep(0.3)
+
+    for _ in range(4):
         pyautogui.scroll(clicks=-1000)
         time.sleep(0.1)
 
@@ -157,7 +164,7 @@ def _choose_map(map_name: str) -> bool:
     kb_mouse.click(get_click("menu", "search_map_bar"))
     time.sleep(0.4)
     # types map name to search bar
-    if sys.platform == "darwin":    # for mac testers: use pyautogui, pynput caused crashes before
+    if sys.platform == "darwin":  # for mac testers: use pyautogui, pynput caused crashes before
         pyautogui.write(map_str)
     else:
         keyboard.Controller().type(map_str)
@@ -206,7 +213,7 @@ def _reset_global_targeting() -> None:
     Monkey._elite_sniper = False
 
 
-def _update_external_variables(begin_r: int, end_r: int) -> None:
+def _update_external_variables(begin_r: int, end_r: int, record_res_x: int, record_res_y: int) -> None:
     """Initializes all external class-level variables used within bot package.
 
     This function should only be called by 'load'.
@@ -218,16 +225,19 @@ def _update_external_variables(begin_r: int, end_r: int) -> None:
     # reinitialize ocr mss object to prevent threading errors
     reset_mss()
 
+    _maindata.maindata["internal"]["defeat_status"] = False
+    _maindata.maindata["internal"]["paused"] = False
     _maindata.maindata["bot_vars"]["check_ingame_resolution"] = False
     ScreenRes.update_shift(0, 0)  # shift must not be applied during menu navigation
     ScreenRes.update_winpos_status("centered")
+
     bot.hotkeys.generate_hotkeys(bot.hotkeys.hotkeys, _maindata.maindata["hotkeys"])
-    _maindata.maindata["internal"]["defeat_status"] = False
-    _maindata.maindata["internal"]["paused"] = False
+
     Rounds.begin_round, Rounds.end_round = begin_r, end_r
     Rounds.exit_type = "defeat"
     AutoStart.called_forward = False
     PauseControl.pause_length = 0
+
     _reset_global_targeting()
 
     bot_vars_dict = _maindata.maindata["bot_vars"]
@@ -265,6 +275,15 @@ def _update_external_variables(begin_r: int, end_r: int) -> None:
             winpos: tuple[int, ...] = tuple(map(int, bot_vars_dict["windowed_position"].split("x")))
             ScreenRes.update_winpos(winpos[0], winpos[1])
 
+    x, y = ScreenRes.get_res()
+    # use default placements if resolutions match, or if passed coordinates are <= (0, 0).
+    # otherwise, use custom mode (e.g. add offsets)
+    if (int(x) == int(record_res_x) and int(y) == int(record_res_y)) or x <= 0 or y <= 0:
+        Monkey.set_placement_mode(Monkey.PlacementMode.DEFAULT)
+    else:
+        Monkey.set_placement_mode(Monkey.PlacementMode.OFFSET)
+        dprint("=> Monkey positions: offset mode enabled")
+
 
 def _start_plan() -> None:
     """Resets counter if mouse moves during it."""
@@ -288,7 +307,15 @@ def _start_plan() -> None:
 
 
 def load(
-    map_name: str, diff: str, mode: str, begin_round: int, end_round: int, hero: str, farm: bool = False
+    map_name: str,
+    diff: str,
+    mode: str,
+    begin_round: int,
+    end_round: int,
+    hero: str,
+    record_res_x: int,
+    record_res_y: int,
+    farm: bool = False,
 ) -> tuple[int, int]:
     """Sets up pre-game conditions for the plan by choosing correct hero, map, difficulty and game mode.
 
@@ -306,7 +333,7 @@ def load(
     Returns:
         Begin and end rounds.
     """
-    _update_external_variables(begin_round, end_round)
+    _update_external_variables(begin_round, end_round, record_res_x, record_res_y)
 
     if _maindata.debug_get_mode() == _maindata.Debug.SETUP_STATIC_STATE:
         _maindata.debug_set_ignore_flag(True)

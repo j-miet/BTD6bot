@@ -62,8 +62,10 @@ def ability(key: int, timer: float = 0, xy: tuple[float, float] | None = None, d
         kb_mouse.kb_input(hotkeys["ability " + str(key)])
         if xy is not None:
             if delay > 0:
+                cprint(f"- Ability: apply {delay} second delay")
                 time.sleep(delay)
                 move_cursor(xy[0], xy[1])
+                cprint("- cursor moved")
             else:
                 kb_mouse.click(xy, shifted=True)
         cprint(f"Ability {key} used.")
@@ -76,8 +78,9 @@ def ability(key: int, timer: float = 0, xy: tuple[float, float] | None = None, d
     kb_mouse.kb_input(hotkeys["ability " + str(key)])
     if xy is not None:
         if delay > 0:
-            time.sleep(delay)
+            cprint(f"\n- Ability: apply {delay} second delay")
             move_cursor(xy[0], xy[1])
+            cprint("- cursor moved")
         else:
             kb_mouse.click(xy, shifted=True)
     cprint("Ability used.")
@@ -113,4 +116,15 @@ def move_cursor(x: float, y: float) -> None:
     if _maindata.maindata["internal"]["defeat_status"]:
         return
 
+    w, h = kb_mouse.ScreenRes.get_res()
+    w_offset = w * 0.1
+    h_offset = h * 0.1
+
     kb_mouse.move_cursor((x, y))
+    # sweep around the point to collect all bananas from Obyn's tree.
+    # Bot will not check if these positions end up inside game window: coordinates near edges could click outside
+    # because current move_cursor uses clicking, this wouldn't be an issue otherwise.
+    kb_mouse.move_cursor((x - w_offset, y - h_offset))
+    kb_mouse.move_cursor((x - w_offset, y + h_offset))
+    kb_mouse.move_cursor((x + w_offset, y + h_offset))
+    kb_mouse.move_cursor((x + w_offset, y - h_offset))

@@ -214,6 +214,8 @@ class Rounds:
         time.sleep(1)
         cprint("--> Running...")
         kb_mouse.click((0.999, 0.01))  # closes any difficulty info pop-up window after entering a game.
+        time.sleep(0.25)
+        kb_mouse.click((0.999, 0.01))  # close monkey teams/golden bloons etc. popups.
         time.sleep(1)
         Rounds._check_gamesettings()
         if not AutoStart.autostart_status:
