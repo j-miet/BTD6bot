@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Obyn
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -25,25 +26,25 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sub1 = Monkey("sub", 0.5640625, 0.4009259259259)
-            dart1 = Monkey("dart", 0.4526041666667, 0.6083333333333)
+            sub1 = Monkey("sub", 0.5643229166667, 0.4013888888889)
+            dart1 = Monkey("dart", 0.4528645833333, 0.6087962962963)
             dart1.target("last")
         elif round == 7:
-            dart2 = Monkey("dart", 0.3057291666667, 0.4490740740741)
+            dart2 = Monkey("dart", 0.3059895833333, 0.449537037037)
         elif round == 10:
-            hero = Hero(0.4244791666667, 0.4138888888889)
+            hero = Hero(0.4247395833333, 0.4143518518519)
         elif round == 12:
-            druid1 = Monkey("druid", 0.3848958333333, 0.4101851851852)
+            druid1 = Monkey("druid", 0.38515625, 0.4106481481481)
         elif round == 14:
-            druid2 = Monkey("druid", 0.3557291666667, 0.3694444444444)
+            druid2 = Monkey("druid", 0.3559895833333, 0.3699074074074)
         elif round == 15:
-            druid3 = Monkey("druid", 0.4640625, 0.4138888888889)
+            druid3 = Monkey("druid", 0.4643229166667, 0.4143518518519)
         elif round == 18:
-            druid4 = Monkey("druid", 0.4057291666667, 0.3583333333333)
+            druid4 = Monkey("druid", 0.4059895833333, 0.3587962962963)
         elif round == 19:
-            druid5 = Monkey("druid", 0.4473958333333, 0.3583333333333)
+            druid5 = Monkey("druid", 0.44765625, 0.3587962962963)
         elif round == 21:
-            druid6 = Monkey("druid", 0.5036458333333, 0.412037037037)
+            druid6 = Monkey("druid", 0.50390625, 0.4125)
         elif round == 22:
             dart2.upgrade(["0-0-1", "0-0-2"])
         elif round == 23:
@@ -59,7 +60,7 @@ def play(data):
         elif round == 29:
             druid6.upgrade(["0-1-0", "0-1-1"])
         elif round == 31:
-            spike = Monkey("spike", 0.790625, 0.5101851851852)
+            spike = Monkey("spike", 0.7908854166667, 0.5106481481481)
         elif round == 33:
             spike.upgrade(["1-0-0"])
         elif round == 35:
@@ -77,11 +78,11 @@ def play(data):
         elif round == 41:
             druid6.upgrade(["0-1-2", "0-1-3"])
         elif round == 42:
-            village = Monkey("village", 0.4473958333333, 0.2787037037037)
+            village = Monkey("village", 0.44765625, 0.2791666666667)
         elif round == 43:
             village.upgrade(["1-0-0", "2-0-0"])
         elif round == 44:
-            alch1 = Monkey("alch", 0.4067708333333, 0.2305555555556)
+            alch1 = Monkey("alch", 0.40703125, 0.2310185185185)
         elif round == 45:
             alch1.upgrade(["1-0-0", "2-0-0", "3-0-0", "3-0-1"])
         elif round == 47:
@@ -101,7 +102,7 @@ def play(data):
             spike.upgrade(["1-0-4", "2-0-4"])
         elif round == 79:
             druid1.upgrade(["0-1-5"])
-            alch2 = Monkey("alch", 0.3734375, 0.2240740740741)
+            alch2 = Monkey("alch", 0.3736979166667, 0.224537037037)
         elif round == 80:
             alch2.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 81:
@@ -111,8 +112,8 @@ def play(data):
         elif round == 94:
             spike.upgrade(["2-0-5"])
         elif round == 95:
-            alch3 = Monkey("alch", 0.7869791666667, 0.5851851851852)
+            alch3 = Monkey("alch", 0.7872395833333, 0.5856481481481)
             alch3.upgrade(["1-0-0", "2-0-0", "3-0-0", "4-0-0", "4-0-1"])
         elif round == 96:
-            alch4 = Monkey("alch", 0.4859375, 0.3277777777778)
+            alch4 = Monkey("alch", 0.4861979166667, 0.3282407407407)
             alch4.upgrade(["1-0-0", "2-0-0", "3-0-0", "4-0-0", "4-0-1"])

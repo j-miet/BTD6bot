@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] -
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -21,20 +22,20 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            desp1 = Monkey("desperado", 0.3348958333333, 0.4833333333333)
-            desp2 = Monkey("desperado", 0.5098958333333, 0.5611111111111)
+            desp1 = Monkey("desperado", 0.33515625, 0.4837962962963)
+            desp2 = Monkey("desperado", 0.51015625, 0.5615740740741)
             desp2.target("strong")
         elif round == 2:
-            desp3 = Monkey("desperado", 0.3963541666667, 0.4055555555556)
+            desp3 = Monkey("desperado", 0.3966145833333, 0.4060185185185)
             desp3.target("strong")
         elif round == 4:
-            wizard = Monkey("wizard", 0.4380208333333, 0.5866666666667)
+            wizard = Monkey("wizard", 0.43828125, 0.5875)
             wizard.target("strong")
         elif round == 6:
-            sniper1 = Monkey("sniper", 0.2390625, 0.8583333333333)
+            sniper1 = Monkey("sniper", 0.2393229166667, 0.8587962962963)
             sniper1.target("strong")
         elif round == 8:
-            sniper2 = Monkey("sniper", 0.2817708333333, 0.8157407407407)
+            sniper2 = Monkey("sniper", 0.28203125, 0.8162037037037)
             sniper2.upgrade(["0-1-0"])
         elif round == 10:
             sniper2.upgrade(["0-1-1"])

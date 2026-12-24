@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Psi
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -37,8 +38,8 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sub1 = Monkey("sub", 0.2177083333333, 0.8157407407407)
-            dart1 = Monkey("dart", 0.1911458333333, 0.5555555555556)
+            sub1 = Monkey("sub", 0.21796875, 0.8162037037037)
+            dart1 = Monkey("dart", 0.19140625, 0.5560185185185)
             forward()
             dart1.upgrade(["0-0-1"])
         elif round == 8:
@@ -46,16 +47,16 @@ def play(data):
         elif round == 13:
             sub1.upgrade(["0-0-2"])
         elif round == 18:
-            hero = Hero(0.6494791666667, 0.0537037037037)
+            hero = Hero(0.6497395833333, 0.0541666666667)
             sub1.upgrade(["1-0-2"])
         elif round == 21:
             sub1.upgrade(["2-0-2"])
         elif round == 25:
-            sniper1 = Monkey("sniper", 0.7651041666667, 0.1)
+            sniper1 = Monkey("sniper", 0.7653645833333, 0.100462962963)
         elif round == 26:
-            sniper2 = Monkey("sniper", 0.7067708333333, 0.0481481481481)
+            sniper2 = Monkey("sniper", 0.70703125, 0.0486111111111)
         elif round == 27:
-            sniper3 = Monkey("sniper", 0.8255208333333, 0.1740740740741)
+            sniper3 = Monkey("sniper", 0.82578125, 0.174537037037)
             sniper3.upgrade(["1-0-0"])
             sniper3.target("strong")
         elif round == 28:
@@ -68,18 +69,18 @@ def play(data):
             sniper2.upgrade(["0-2-3"])
             hero.target("strong")
         elif round == 36:
-            ninja = Monkey("ninja", 0.1723958333333, 0.2564814814815)
+            ninja = Monkey("ninja", 0.17265625, 0.2569444444444)
         elif round == 39:
             sniper2.upgrade(["0-2-4"])
         elif round == 41:
-            alch1 = Monkey("alch", 0.7390625, 0.0648148148148)
+            alch1 = Monkey("alch", 0.7393229166667, 0.0652777777778)
             alch1.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 43:
             alch1.upgrade(["3-1-0", "3-2-0"])
         elif round == 45:
             sniper1.upgrade(["0-1-0", "0-2-0", "0-3-0", "0-3-1", "0-3-2"])
         elif round == 47:
-            village = Monkey("village", 0.8140625, 0.1018518518519)
+            village = Monkey("village", 0.8143229166667, 0.1023148148148)
             village.upgrade(["1-0-0", "2-0-0"])
         elif round == 49:
             sniper1.upgrade(["0-4-2"])
@@ -91,9 +92,9 @@ def play(data):
         elif round == 62:
             sniper3.upgrade(["2-0-0", "3-0-0", "3-1-0", "3-2-0"])
         elif round == 65:
-            spike = Monkey("spike", 0.8286458333333, 0.2888888888889)
+            spike = Monkey("spike", 0.82890625, 0.2893518518519)
             spike.upgrade(["1-0-0", "2-0-0", "2-0-1", "2-0-2", "2-0-3"])
-            spike.target("set", 0.7932291666667, 0.462962962963)
+            spike.target("set", 0.7934895833333, 0.4634259259259)
         elif round == 66:
             spike.upgrade(["2-0-4"])
         elif round == 79:
@@ -105,7 +106,7 @@ def play(data):
         elif round == 81:
             end_round(23)
         elif round == 82:
-            alch2 = Monkey("alch", 0.8369791666667, 0.2259259259259)
+            alch2 = Monkey("alch", 0.8372395833333, 0.2263888888889)
             alch2.upgrade(["1-0-0", "2-0-0", "3-0-0", "4-0-0", "4-1-0", "4-2-0"])
             end_round(22)
         elif round == 83:
@@ -120,7 +121,7 @@ def play(data):
         elif round == 87:
             end_round(25)
         elif round == 88:
-            spike.special(1, 0.8526041666667, 0.412962962963)
+            spike.special(1, 0.8528645833333, 0.4134259259259)
             end_round(27)
         elif round == 89:
             end_round(24)
@@ -136,7 +137,7 @@ def play(data):
             ability(1, 4)
             ability(2, 7)
             sniper3.upgrade(["5-2-0"])
-            glue = Monkey("glue", 0.7109375, 0.112962962963)
+            glue = Monkey("glue", 0.7111979166667, 0.1134259259259)
             glue.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-1-3"])
             glue.target("strong")
             end_round(5)

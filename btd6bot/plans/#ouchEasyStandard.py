@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -20,17 +21,17 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            dart = Monkey("dart", 0.2833333333333, 0.2962962962963)
-            sniper = Monkey("sniper", 0.728125, 0.7740740740741)
+            dart = Monkey("dart", 0.28359375, 0.2967592592593)
+            sniper = Monkey("sniper", 0.7283854166667, 0.774537037037)
         elif round == 2:
-            sniper2 = Monkey("sniper", 0.7791666666667, 0.7777777777778)
+            sniper2 = Monkey("sniper", 0.7794270833333, 0.7782407407407)
             sniper2.target("strong")
         elif round == 4:
-            dart2 = Monkey("dart", 0.2822916666667, 0.6203703703704)
+            dart2 = Monkey("dart", 0.2825520833333, 0.6208333333333)
         elif round == 7:
-            Hero(0.2848958333333, 0.4)
+            Hero(0.28515625, 0.400462962963)
         elif round == 9:
-            boat = Monkey("boat", 0.4234375, 0.5037037037037)
+            boat = Monkey("boat", 0.4236979166667, 0.5041666666667)
         elif round == 11:
             boat.upgrade(["1-0-0", "2-0-0"])
         elif round == 14:

@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -24,9 +25,9 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            hero = Hero(0.4067708333333, 0.4537037037037)
+            hero = Hero(0.40703125, 0.4541666666667)
         elif round == 8:
-            dart = Monkey("dart", 0.378125, 0.9175925925926)
+            dart = Monkey("dart", 0.3783854166667, 0.9180555555556)
             dart.target("last")
         elif round == 9:
             dart.upgrade(["1-0-0", "2-0-0"])
@@ -37,12 +38,12 @@ def play(data):
         elif round == 19:
             ability(1, 4)
         elif round == 20:
-            village = Monkey("village", 0.4588541666667, 0.4555555555556)
+            village = Monkey("village", 0.4591145833333, 0.4560185185185)
             village.upgrade(["0-0-1", "0-0-2"])
         elif round == 21:
-            wizard = Monkey("wizard", 0.3921875, 0.5759259259259)
+            wizard = Monkey("wizard", 0.3924479166667, 0.5763888888889)
         elif round == 25:
-            spike = Monkey("spike", 0.4692708333333, 0.5888888888889)
+            spike = Monkey("spike", 0.46953125, 0.5893518518519)
         elif round == 27:
             wizard.upgrade(["0-1-0", "0-2-0"])
         elif round == 29:
@@ -52,14 +53,14 @@ def play(data):
             wizard.upgrade(["1-2-0", "2-2-0"])
         elif round == 33:
             wizard.upgrade(["3-2-0"])
-            wizard.special(1, 0.3661458333333, 0.4027777777778)
+            wizard.special(1, 0.36640625, 0.4032407407407)
         elif round == 35:
             spike.upgrade(["0-0-3"])
         elif round == 38:
             spike.upgrade(["0-0-4"])
         elif round == 39:
             spike.upgrade(["1-0-4"])
-            alch = Monkey("alch", 0.3921875, 0.5148148148148)
+            alch = Monkey("alch", 0.3924479166667, 0.5152777777778)
             alch.upgrade(["1-0-0", "2-0-0"])
         elif round == 41:
             alch.upgrade(["3-0-0"])
@@ -68,7 +69,7 @@ def play(data):
         elif round == 50:
             dart.upgrade(["4-0-0", "4-0-1", "4-0-2"])
         elif round == 54:
-            alch2 = Monkey("alch", 0.4692708333333, 0.5277777777778)
+            alch2 = Monkey("alch", 0.46953125, 0.5282407407407)
             alch2.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 63:
             ability(1, 7.5)

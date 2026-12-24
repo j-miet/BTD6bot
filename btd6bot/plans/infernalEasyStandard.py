@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] -
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -18,15 +19,15 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sniper1 = Monkey("sniper", 0.6234375, 0.7361111111111)
-            sniper2 = Monkey("sniper", 0.6484375, 0.7824074074074)
+            sniper1 = Monkey("sniper", 0.6236979166667, 0.7365740740741)
+            sniper2 = Monkey("sniper", 0.6486979166667, 0.7828703703704)
         elif round == 3:
             sniper2.target("strong")
         elif round == 4:
-            sniper3 = Monkey("sniper", 0.6078125, 0.7898148148148)
+            sniper3 = Monkey("sniper", 0.6080729166667, 0.7902777777778)
         elif round == 10:
-            heli = Monkey("heli", 0.8151041666667, 0.512037037037)
-            heli.special(1, 0.4411458333333, 0.5527777777778)
+            heli = Monkey("heli", 0.8153645833333, 0.5125)
+            heli.special(1, 0.44140625, 0.5532407407407)
         elif round == 13:
             heli.upgrade(["1-0-0"])
         elif round == 15:
@@ -42,7 +43,7 @@ def play(data):
         elif round == 33:
             sniper1.upgrade(["0-2-3"])
         elif round == 34:
-            alch = Monkey("alch", 0.8317708333333, 0.4277777777778)
+            alch = Monkey("alch", 0.83203125, 0.4282407407407)
         elif round == 36:
             alch.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 39:

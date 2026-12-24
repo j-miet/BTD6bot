@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Churchill
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -32,48 +33,48 @@ def play(data):
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
             change_autostart()
-            desp1 = Monkey("desperado", 0.5359375, 0.2546296296296)
-            desp2 = Monkey("desperado", 0.1661458333333, 0.3694444444444)
+            desp1 = Monkey("desperado", 0.5361979166667, 0.2550925925926)
+            desp2 = Monkey("desperado", 0.16640625, 0.3699074074074)
             forward()
             wait(9)
-            desp2.target("strong", cpos=(0.2333333333333, 0.4203703703704))
+            desp2.target("strong", cpos=(0.23359375, 0.4208333333333))
             end_round()
         elif round == 7:
             wait(11)
-            desp2.target("first", cpos=(0.3203125, 0.4194444444444))
+            desp2.target("first", cpos=(0.3205729166667, 0.4199074074074))
             end_round()
         elif round == 8:
-            sniper1 = Monkey("sniper", 0.7161458333333, 0.8472222222222)
+            sniper1 = Monkey("sniper", 0.71640625, 0.8476851851852)
             sniper1.target("strong")
             end_round(5)
         elif round == 9:
             end_round(8)
         elif round == 10:
-            engi = Monkey("engineer", 0.6484375, 0.3990740740741)
+            engi = Monkey("engineer", 0.6486979166667, 0.399537037037)
             engi.target("strong")
             end_round(13)
         elif round == 11:
             end_round(8)
         elif round == 12:
             wait(7)
-            sub = Monkey("sub", 0.4854166666667, 0.1768518518519)
+            sub = Monkey("sub", 0.4856770833333, 0.1773148148148)
             sub.upgrade(["1-0-0"])
             end_round()
         elif round == 13:
             end_round(13)
         elif round == 14:
             wait(10)
-            sub.upgrade(["2-0-0"], cpos=(0.4895833333333, 0.162037037037))
+            sub.upgrade(["2-0-0"], cpos=(0.48984375, 0.1625))
             end_round()
         elif round == 15:
             wait(2)
-            sniper1.target("first", cpos=(0.7614583333333, 0.8712962962963))
+            sniper1.target("first", cpos=(0.76171875, 0.8717592592593))
             wait(7)
             sniper1.target("strong")
             end_round()
         elif round == 16:
             wait(8)
-            sub.upgrade(["2-0-1"], cpos=(0.4927083333333, 0.1731481481481))
+            sub.upgrade(["2-0-1"], cpos=(0.49296875, 0.1736111111111))
             end_round()
         elif round == 17:
             end_round(4)
@@ -81,23 +82,23 @@ def play(data):
             end_round(12)
         elif round == 19:
             wait(8)
-            sniper1.target("first", cpos=(0.6479166666667, 0.7935185185185))
+            sniper1.target("first", cpos=(0.6481770833333, 0.7939814814815))
             end_round()
         elif round == 20:
             wait(3)
-            sub.upgrade(["2-0-2"], cpos=(0.490625, 0.1712962962963))
+            sub.upgrade(["2-0-2"], cpos=(0.4908854166667, 0.1717592592593))
             end_round()
         elif round == 21:
             wait(7)
-            sniper1.upgrade(["1-0-0"], cpos=(0.7583333333333, 0.8675925925926))
+            sniper1.upgrade(["1-0-0"], cpos=(0.75859375, 0.8680555555556))
             sniper1.target("strong")
             end_round()
         elif round == 22:
             end_round(5)
         elif round == 23:
             wait(4)
-            desp1.upgrade(["0-1-0"], cpos=(0.3916666666667, 0.2564814814815))
-            boomer = Monkey("boomer", 0.2760416666667, 0.4259259259259)
+            desp1.upgrade(["0-1-0"], cpos=(0.3919270833333, 0.2569444444444))
+            boomer = Monkey("boomer", 0.2763020833333, 0.4263888888889)
             boomer.target("last")
             boomer.special(1)
             end_round()
@@ -107,70 +108,70 @@ def play(data):
             end_round(9)
         elif round == 26:
             wait(7)
-            sniper1.target("first", cpos=(0.71875, 0.8481481481481))
+            sniper1.target("first", cpos=(0.7190104166667, 0.8486111111111))
             end_round()
         elif round == 27:
             wait(14)
-            sniper1.target("strong", cpos=(0.71875, 0.8481481481481))
+            sniper1.target("strong", cpos=(0.7190104166667, 0.8486111111111))
             end_round()
         elif round == 28:
             end_round(5)
         elif round == 29:
             wait(7)
-            hero = Hero(0.4921875, 0.2518518518519)
+            hero = Hero(0.4924479166667, 0.2523148148148)
             end_round()
         elif round == 30:
             end_round(7)
         elif round == 31:
             end_round(7)
         elif round == 32:
-            sub.upgrade(["2-0-3"], cpos=(0.4848958333333, 0.1722222222222))
-            sniper1.upgrade(["1-1-0"], cpos=(0.7223958333333, 0.8351851851852))
+            sub.upgrade(["2-0-3"], cpos=(0.48515625, 0.1726851851852))
+            sniper1.upgrade(["1-1-0"], cpos=(0.72265625, 0.8356481481481))
             end_round(4)
         elif round == 33:
             end_round(10)
         elif round == 34:
             wait(14)
-            click(0.4088541666667, 0.2740740740741)
+            click(0.4091145833333, 0.274537037037)
             wait(1)
-            click(0.7546875, 0.6296296296296)
-            click(0.5, 0.5)
+            click(0.7549479166667, 0.6300925925926)
+            click(0.5002604166667, 0.500462962963)
             end_round()
         elif round == 35:
             end_round(13)
         elif round == 36:
             wait(9)
-            alch = Monkey("alch", 0.4671875, 0.0648148148148)
+            alch = Monkey("alch", 0.4674479166667, 0.0652777777778)
             alch.upgrade(["1-0-0", "2-0-0"])
             end_round()
         elif round == 37:
             end_round(17)
         elif round == 38:
             wait(2)
-            village = Monkey("village", 0.4380208333333, 0.1462962962963)
+            village = Monkey("village", 0.43828125, 0.1467592592593)
             village.upgrade(["1-0-0", "2-0-0", "3-0-0"])
             end_round(5)
         elif round == 39:
             wait(14)
-            alch.upgrade(["3-0-0"], cpos=(0.3880208333333, 0.0407407407407))
+            alch.upgrade(["3-0-0"], cpos=(0.38828125, 0.0412037037037))
             end_round()
         elif round == 40:
             ability(1)
             wait(3)
-            alch.upgrade(["3-1-0", "3-2-0"], cpos=(0.4671875, 0.0574074074074))
+            alch.upgrade(["3-1-0", "3-2-0"], cpos=(0.4674479166667, 0.0578703703704))
             end_round()
         elif round == 41:
             end_round(17)
         elif round == 42:
-            village.upgrade(["4-0-0"], cpos=(0.4369791666667, 0.1481481481481))
+            village.upgrade(["4-0-0"], cpos=(0.4372395833333, 0.1486111111111))
             end_round(3)
         elif round == 43:
             wait(1)
-            glue = Monkey("glue", 0.4161458333333, 0.2185185185185)
+            glue = Monkey("glue", 0.41640625, 0.2189814814815)
             glue.upgrade(["1-0-0", "2-0-0", "2-1-0"])
             end_round(1)
         elif round == 44:
-            glue.upgrade(["3-1-0"], cpos=(0.4953125, 0.2333333333333))
+            glue.upgrade(["3-1-0"], cpos=(0.4955729166667, 0.2337962962963))
             end_round(3)
         elif round == 45:
             end_round(20)
@@ -180,92 +181,92 @@ def play(data):
             end_round(10)
         elif round == 48:
             wait(2)
-            glue.upgrade(["4-1-0", "4-2-0"], cpos=(0.5020833333333, 0.2462962962963))
+            glue.upgrade(["4-1-0", "4-2-0"], cpos=(0.50234375, 0.2467592592593))
             end_round(6)
         elif round == 49:
             wait(18)
-            sub.target("strong", cpos=(0.5640625, 0.1462962962963))
+            sub.target("strong", cpos=(0.5643229166667, 0.1467592592593))
             change_autostart()
             end_round()
         elif round == 57:
             ability(1, 1)
         elif round == 59:
             wait(1)
-            glue.upgrade(["5-2-0"], cpos=(0.421875, 0.212962962963))
+            glue.upgrade(["5-2-0"], cpos=(0.4221354166667, 0.2134259259259))
         elif round == 65:
             wait(2)
-            village2 = Monkey("village", 0.4583333333333, 0.9444444444444)
+            village2 = Monkey("village", 0.45859375, 0.9449074074074)
             village2.upgrade(["0-0-1", "0-0-2"])
-            spike = Monkey("spike", 0.4854166666667, 0.8592592592593)
+            spike = Monkey("spike", 0.4856770833333, 0.8597222222222)
             spike.upgrade(["0-0-1", "0-0-2", "0-0-3", "1-0-3"])
             spike.target("automatic")
-            alch2 = Monkey("alch", 0.5104166666667, 0.9314814814815)
+            alch2 = Monkey("alch", 0.5106770833333, 0.9319444444444)
             alch2.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 68:
             wait(1)
-            alch2.upgrade(["4-0-0"], cpos=(0.4359375, 0.9305555555556))
+            alch2.upgrade(["4-0-0"], cpos=(0.4361979166667, 0.9310185185185))
         elif round == 69:
             wait(1)
             spike.upgrade(["1-0-4"])
         elif round == 71:
             wait(1)
-            village.upgrade(["4-1-0", "4-2-0"], cpos=(0.3614583333333, 0.15))
+            village.upgrade(["4-1-0", "4-2-0"], cpos=(0.36171875, 0.150462962963))
         elif round == 82:
             wait(2)
-            spike.upgrade(["1-0-5"], cpos=(0.3984375, 0.8407407407407))
+            spike.upgrade(["1-0-5"], cpos=(0.3986979166667, 0.8412037037037))
             ability(1)
             ability(2)
-            village2.upgrade(["1-0-2", "2-0-2"], cpos=(0.3723958333333, 0.9287037037037))
+            village2.upgrade(["1-0-2", "2-0-2"], cpos=(0.37265625, 0.9291666666667))
             wait(5)
             ability(1)
         elif round == 83:
             wait(2)
-            alch.upgrade(["4-2-0"], cpos=(0.3932291666667, 0.0490740740741))
+            alch.upgrade(["4-2-0"], cpos=(0.3934895833333, 0.049537037037))
         elif round == 84:
             wait(1)
-            boomer2 = Monkey("boomer", 0.3796875, 0.2287037037037)
+            boomer2 = Monkey("boomer", 0.3799479166667, 0.2291666666667)
             forward()
             boomer2.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
             boomer2.target("strong")
             boomer.target("strong")
-            boomer.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"], cpos=(0.1296875, 0.2101851851852))
+            boomer.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"], cpos=(0.1299479166667, 0.2106481481481))
             forward()
         elif round == 87:
             wait(1)
-            boomer3 = Monkey("boomer", 0.7067708333333, 0.3990740740741)
+            boomer3 = Monkey("boomer", 0.70703125, 0.399537037037)
             boomer3.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
             boomer3.target("strong")
         elif round == 91:
             wait(1)
-            mortar = Monkey("mortar", 0.2536458333333, 0.7787037037037)
-            mortar.special(1, 0.4390625, 0.3694444444444)
+            mortar = Monkey("mortar", 0.25390625, 0.7791666666667)
+            mortar.special(1, 0.4393229166667, 0.3699074074074)
             mortar.upgrade(["0-0-1", "0-0-2", "0-0-3"])
         elif round == 92:
             wait(1)
-            mortar.upgrade(["0-0-4", "0-1-4", "0-2-4"], cpos=(0.2161458333333, 0.812037037037))
+            mortar.upgrade(["0-0-4", "0-1-4", "0-2-4"], cpos=(0.21640625, 0.8125))
         elif round == 93:
             wait(1)
-            boomer4 = Monkey("boomer", 0.1005208333333, 0.3287037037037)
+            boomer4 = Monkey("boomer", 0.10078125, 0.3291666666667)
             boomer4.target("strong")
             boomer4.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
         elif round == 94:
             wait(1)
-            boomer5 = Monkey("boomer", 0.7682291666667, 0.212037037037)
+            boomer5 = Monkey("boomer", 0.7684895833333, 0.2125)
             boomer5.target("strong")
             boomer5.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
         elif round == 95:
             wait(1)
-            boomer6 = Monkey("boomer", 0.3359375, 0.487962962963)
+            boomer6 = Monkey("boomer", 0.3361979166667, 0.4884259259259)
             boomer6.target("strong")
             boomer6.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
         elif round == 96:
             wait(1)
-            boomer7 = Monkey("boomer", 0.6484375, 0.5101851851852)
+            boomer7 = Monkey("boomer", 0.6486979166667, 0.5106481481481)
             boomer7.target("strong")
             boomer7.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
         elif round == 97:
             wait(1)
-            boomer8 = Monkey("boomer", 0.5817708333333, 0.5027777777778)
+            boomer8 = Monkey("boomer", 0.58203125, 0.5032407407407)
             boomer8.target("strong")
             boomer8.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4", "0-1-4", "0-2-4"])
         elif round == END:

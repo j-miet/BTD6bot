@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -22,12 +23,12 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            hero = Hero(0.2479166666667, 0.2703703703704)
+            hero = Hero(0.2481770833333, 0.2708333333333)
         elif round == 8:
-            sniper1 = Monkey("sniper", 0.3192708333333, 0.1120370370370)
+            sniper1 = Monkey("sniper", 0.31953125, 0.1125)
             sniper1.target("strong")
         elif round == 15:
-            heli1 = Monkey("heli", 0.1307291666667, 0.2990740740741)
+            heli1 = Monkey("heli", 0.1309895833333, 0.299537037037)
         elif round == 19:
             heli1.upgrade(["1-0-0"])
         elif round == 21:
@@ -35,12 +36,12 @@ def play(data):
         elif round == 27:
             heli1.upgrade(["3-0-0"])
         elif round == 31:
-            village1 = Monkey("village", 0.2067708333333, 0.3481481481481)
+            village1 = Monkey("village", 0.20703125, 0.3486111111111)
             village1.upgrade(["0-1-0"])
         elif round == 35:
             village1.upgrade(["0-2-0"])
         elif round == 36:
-            heli2 = Monkey("heli", 0.1401041666667, 0.4333333333333)
+            heli2 = Monkey("heli", 0.1403645833333, 0.4337962962963)
         elif round == 37:
             heli2.upgrade(["1-0-0", "2-0-0"])
         elif round == 38:
@@ -61,7 +62,7 @@ def play(data):
         elif round == 94:
             heli2.upgrade(["2-0-5"])
         elif round == 95:
-            glue1 = Monkey("glue", 0.1895833333333, 0.2361111111111)
+            glue1 = Monkey("glue", 0.18984375, 0.2365740740741)
             glue1.upgrade(["0-1-0", "0-2-0", "0-2-1", "0-2-2", "0-2-3"])
         elif round == 96:
             glue1.upgrade(["0-2-4"])

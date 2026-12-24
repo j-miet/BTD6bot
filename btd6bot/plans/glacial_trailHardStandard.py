@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -26,32 +27,32 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            engi_temp = Monkey("engineer", 0.1651041666667, 0.5027777777778)
-            dart_temp = Monkey("dart", 0.7151041666667, 0.6138888888889)
+            engi_temp = Monkey("engineer", 0.1653645833333, 0.5032407407407)
+            dart_temp = Monkey("dart", 0.7153645833333, 0.6143518518519)
         elif round == 6:
             engi_temp.sell()
-            Hero(0.1651041666667, 0.5027777777778)
+            Hero(0.1653645833333, 0.5032407407407)
         elif round == 7:
             dart_temp.sell()
         elif round == 8:
-            dart = Monkey("dart", 0.1239583333333, 0.5055555555556)
+            dart = Monkey("dart", 0.12421875, 0.5060185185185)
             dart.target("strong")
         elif round == 14:
-            engi = Monkey("engineer", 0.7151041666667, 0.6138888888889)
+            engi = Monkey("engineer", 0.7153645833333, 0.6143518518519)
             engi.upgrade(["1-0-0", "2-0-0"])
             dart.upgrade(["0-1-0"])
         elif round == 22:
-            druid = Monkey("druid", 0.6135416666667, 0.9546296296296)
+            druid = Monkey("druid", 0.6138020833333, 0.9550925925926)
             druid.upgrade(["0-1-0"])
         elif round == 23:
             druid.upgrade(["0-2-0", "0-3-0"])
         elif round == 25:
             druid.upgrade(["1-3-0"])
         elif round == 31:
-            mortar = Monkey("mortar", 0.1802083333333, 0.9148148148148)
-            mortar.special(1, 0.2369791666667, 0.4490740740741)
+            mortar = Monkey("mortar", 0.18046875, 0.9152777777778)
+            mortar.special(1, 0.2372395833333, 0.449537037037)
         elif round == 32:
-            spike = Monkey("spike", 0.753125, 0.687037037037)
+            spike = Monkey("spike", 0.7533854166667, 0.6875)
             spike.upgrade(["0-0-1", "0-0-2"])
             spike.target("smart")
         elif round == 35:
@@ -70,7 +71,7 @@ def play(data):
         elif round == 46:
             spike.upgrade(["2-0-4"])
         elif round == 47:
-            alch = Monkey("alch", 0.7109375, 0.6759259259259)
+            alch = Monkey("alch", 0.7111979166667, 0.6763888888889)
             alch.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 54:
             dart.upgrade(["5-2-0"])

@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Pat
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -27,16 +28,16 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sub1 = Monkey("sub", 0.5557291666667, 0.8203703703704)
+            sub1 = Monkey("sub", 0.5559895833333, 0.8208333333333)
             forward()
             wait(5)
             forward(1)
-            sub2 = Monkey("sub", 0.4817708333333, 0.1407407407407)
+            sub2 = Monkey("sub", 0.48203125, 0.1412037037037)
             forward(1)
         elif round == 10:
-            hero = Hero(0.5411458333333, 0.6462962962963)
+            hero = Hero(0.54140625, 0.6467592592593)
         elif round == 13:
-            boat = Monkey("boat", 0.5276041666667, 0.7712962962963)
+            boat = Monkey("boat", 0.5278645833333, 0.7717592592593)
         elif round == 15:
             sub1.upgrade(["0-0-1"])
         elif round == 16:
@@ -56,7 +57,7 @@ def play(data):
         elif round == 32:
             boat.upgrade(["3-0-2"])
         elif round == 36:
-            mermonkey = Monkey("mermonkey", 0.5546875, 0.7157407407407)
+            mermonkey = Monkey("mermonkey", 0.5549479166667, 0.7162037037037)
             mermonkey.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 37:
             mermonkey.upgrade(["3-0-1", "3-0-2"])
@@ -67,13 +68,13 @@ def play(data):
         elif round == 46:
             boat.upgrade(["4-0-2"])
         elif round == 47:
-            sniper1 = Monkey("sniper", 0.3088541666667, 0.7138888888889)
+            sniper1 = Monkey("sniper", 0.3091145833333, 0.7143518518519)
             sniper1.upgrade(["1-0-0", "1-1-0", "1-2-0"])
             sniper1.target("strong")
         elif round == 48:
-            engi = Monkey("engineer", 0.3947916666667, 0.5694444444444)
+            engi = Monkey("engineer", 0.3950520833333, 0.5699074074074)
             engi.upgrade(["0-1-0", "0-2-0", "0-3-0", "0-3-1", "0-3-2"])
-            engi.special(1, 0.4755208333333, 0.7953703703704)
+            engi.special(1, 0.47578125, 0.7958333333333)
         elif round == 54:
             ability(1, 2.5)
         elif round == 59:
@@ -87,22 +88,22 @@ def play(data):
         elif round == 75:
             mermonkey.upgrade(["5-0-2"])
         elif round == 78:
-            ice1 = Monkey("ice", 0.5369791666667, 0.6305555555556)
+            ice1 = Monkey("ice", 0.5372395833333, 0.6310185185185)
             ice1.upgrade(["0-1-0", "0-2-0", "0-3-0", "0-3-1"])
-            village = Monkey("village", 0.6088541666667, 0.712037037037)
+            village = Monkey("village", 0.6091145833333, 0.7125)
             village.upgrade(["1-0-0", "2-0-0", "2-1-0"])
         elif round == 79:
             village.upgrade(["2-2-0"])
         elif round == 81:
             village.upgrade(["2-3-0"])
         elif round == 82:
-            mermonkey2 = Monkey("mermonkey", 0.6026041666667, 0.6287037037037)
+            mermonkey2 = Monkey("mermonkey", 0.6028645833333, 0.6291666666667)
             mermonkey2.upgrade(["0-0-1", "0-0-2", "0-0-3"])
         elif round == 83:
             mermonkey2.upgrade(["0-0-4", "1-0-4", "2-0-4"])
-            mermonkey2.special(1, 0.5546875, 0.7157407407407)
+            mermonkey2.special(1, 0.5549479166667, 0.7162037037037)
         elif round == 84:
-            alch = Monkey("alch", 0.6109375, 0.5657407407407)
+            alch = Monkey("alch", 0.6111979166667, 0.5662037037037)
             alch.upgrade(["1-0-0", "2-0-0", "3-0-0", "4-0-0", "4-1-0", "4-2-0"])
         elif round == 91:
             sub1.upgrade(["0-3-1", "0-4-1"])
@@ -115,7 +116,7 @@ def play(data):
         elif round == 98:
             sub1.upgrade(["0-5-1"])
             sub1.upgrade(["0-5-2"])
-            glue = Monkey("glue", 0.4890625, 0.6907407407407)
+            glue = Monkey("glue", 0.4893229166667, 0.6912037037037)
             ability(3, 3)
             ability(1, 4)
             glue.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4"])

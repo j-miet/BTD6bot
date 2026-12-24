@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Silas
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -17,14 +18,14 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            ice1 = Monkey("ice", 0.1317708333333, 0.5092592592593)
+            ice1 = Monkey("ice", 0.13203125, 0.5097222222222)
             ice1.upgrade(["0-1-0", "0-1-1"])
         elif round == 4:
-            bomb = Monkey("bomb", 0.7213541666667, 0.6277777777778)
+            bomb = Monkey("bomb", 0.7216145833333, 0.6282407407407)
         elif round == 8:
-            hero = Hero(0.1661458333333, 0.5)
+            hero = Hero(0.16640625, 0.500462962963)
         elif round == 10:
-            ice2 = Monkey("ice", 0.1078125, 0.3759259259259)
+            ice2 = Monkey("ice", 0.1080729166667, 0.3763888888889)
         elif round == 11:
             ice1.upgrade(["0-1-2"])
         elif round == 17:
