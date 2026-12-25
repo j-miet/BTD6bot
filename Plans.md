@@ -1,4 +1,4 @@
-# Supported game plans (Last updated 2026-12-21)
+# Supported game plans (Last updated 2026-12-24)
 
 - this list is auto-updated using ``scripts/update_plans.py``
 - all implemented plans are listed. Each game mode includes
@@ -103,6 +103,7 @@
 - Easy
 	- [Standard](btd6bot/plans/#ouchEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -116,6 +117,7 @@
 - Hard
 	- [Alternate](btd6bot/plans/#ouchHardAlternate.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] Yes
 			-------------------------------------------------------------
@@ -132,6 +134,7 @@
 			
 	- [Chimps](btd6bot/plans/#ouchHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -156,6 +159,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/adora's_templeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -176,6 +180,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/alpine_runHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -192,6 +197,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/ancient_portalHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -212,6 +218,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/another_brickHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -231,6 +238,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/ascentHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -252,6 +260,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/balanceHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -268,6 +277,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/bazaarHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -287,6 +297,7 @@
 - Easy
 	- [Standard](btd6bot/plans/bloody_puddlesEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -300,6 +311,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/bloody_puddlesHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Gwen
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -324,6 +336,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/bloonarius_primeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -344,6 +357,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/candy_fallsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -360,6 +374,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/cargoHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -379,6 +394,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/carvedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -395,6 +411,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/castle_revengeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Gwen
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -417,6 +434,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/chutesHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -435,6 +453,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/cornfieldHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -453,6 +472,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/covered_gardenHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -475,6 +495,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/crackedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -491,6 +512,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/cubismHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -507,6 +529,7 @@
 - Easy
 	- [Standard](btd6bot/plans/dark_castleEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -519,6 +542,7 @@
 			
 	- [Primary](btd6bot/plans/dark_castleEasyPrimary.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -529,6 +553,7 @@
 			
 	- [Deflation](btd6bot/plans/dark_castleEasyDeflation.py)
 
+			[Resolution] 1920x1080
 			[Hero] Gwen
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -543,6 +568,7 @@
 - Medium
 	- [Military](btd6bot/plans/dark_castleMediumMilitary.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -556,6 +582,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/dark_castleHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -575,6 +602,7 @@
 - Easy
 	- [Standard](btd6bot/plans/dark_dungeonsEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -592,6 +620,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/dark_dungeonsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -614,6 +643,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/dark_pathHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Striker
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -634,6 +664,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/downstreamHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -650,6 +681,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/enchanted_gladeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -672,6 +704,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/encryptedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -686,6 +719,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/end_of_the_roadHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -702,6 +736,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/erosionHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -733,6 +768,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/firing_rangeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -751,6 +787,7 @@
 - Easy
 	- [Standard](btd6bot/plans/flooded_valleyEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -762,6 +799,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/flooded_valleyHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Pat
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -783,6 +821,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/four_circlesHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -799,6 +838,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/frozen_overHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -815,6 +855,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/gearedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -834,6 +875,7 @@
 - Easy
 	- [Standard](btd6bot/plans/glacial_trailEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -850,6 +892,7 @@
 			
 	- [Primary](btd6bot/plans/glacial_trailEasyPrimary.py)
 
+			[Resolution] 1920x1080
 			[Hero] Silas
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -860,6 +903,7 @@
 - Medium
 	- [Standard](btd6bot/plans/glacial_trailMediumStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -878,6 +922,7 @@
 - Hard
 	- [Standard](btd6bot/plans/glacial_trailHardStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -896,6 +941,7 @@
 			
 	- [Chimps](btd6bot/plans/glacial_trailHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -918,6 +964,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/hauntedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -932,6 +979,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/hedgeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -948,6 +996,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/high_financeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Gwen
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -969,6 +1018,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/in_the_loopHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -985,6 +1035,7 @@
 - Easy
 	- [Standard](btd6bot/plans/infernalEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -996,6 +1047,7 @@
 - Medium
 	- [Apopalypse](btd6bot/plans/infernalMediumApopalypse.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1017,6 +1069,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/infernalHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1039,6 +1092,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/kartsndartsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1055,6 +1109,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/last_resortHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Adora
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1079,6 +1134,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/logsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1095,6 +1151,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/lost_crevasseHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Silas
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1117,6 +1174,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/lotus_islandHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1133,6 +1191,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/luminous_coveHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1149,6 +1208,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/mesaHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1172,6 +1232,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/middle_of_the_roadHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1188,6 +1249,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/midnight_mansionHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Ezili
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1210,6 +1272,7 @@
 - Easy
 	- [Standard](btd6bot/plans/monkey_meadowEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1223,6 +1286,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/monkey_meadowHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1239,6 +1303,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/moon_landingHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1258,6 +1323,7 @@
 - Easy
 	- [Standard](btd6bot/plans/muddy_puddlesEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1274,6 +1340,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/muddy_puddlesHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1290,11 +1357,14 @@
 			
 			engineer 0-0-0
 			_______________________________________
+			*NOT WORKING*
+			Rosalia was reworked in Update 58, there was an undocumented range nerf which makes lead popping on round 28 impossible.
 			
 ### Mushroom Grotto
 - Hard
 	- [Chimps](btd6bot/plans/mushroom_grottoHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1314,6 +1384,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/off_the_coastHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1336,6 +1407,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/one_two_treeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1352,6 +1424,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/park_pathHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1368,6 +1441,7 @@
 - Hard
 	- [Standard](btd6bot/plans/party_paradeHardStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Benjamin
 			[Monkey Knowledge] Yes
 			-------------------------------------------------------------
@@ -1384,6 +1458,7 @@
 			
 	- [Alternate](btd6bot/plans/party_paradeHardAlternate.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] Yes
 			-------------------------------------------------------------
@@ -1404,6 +1479,7 @@
 			
 	- [Chimps](btd6bot/plans/party_paradeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1431,6 +1507,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/pat's_pondHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1450,6 +1527,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/peninsulaHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1473,6 +1551,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/polyphemusHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1492,6 +1571,7 @@
 - Easy
 	- [Standard](btd6bot/plans/quadEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1504,6 +1584,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/quadHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1525,14 +1606,13 @@
 			village 3-0-2
 			engineer 3-3-2
 			_______________________________________
-			Depends on rng a bit, but should be quite consistent.
-			Rounds 37-40, 40 in particular, can leak randomly: the issue is with how quickly bot detects round change and times ability use correctly, and sometimes ability is not required at all if wizard firewall timing is just right.
-			Round 100 has unfortunately some rng as well.
+			Update 58: might still work, but seems to consistently fail at 98.
 			
 ### Quarry
 - Hard
 	- [Chimps](btd6bot/plans/quarryHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1549,6 +1629,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/quiet_streetHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1563,6 +1644,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/rakeHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1582,6 +1664,7 @@
 - Easy
 	- [Standard](btd6bot/plans/ravineEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1598,6 +1681,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/ravineHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1624,6 +1708,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/resortHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1640,6 +1725,7 @@
 - Easy
 	- [Standard](btd6bot/plans/sanctuaryEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1652,6 +1738,7 @@
 - Medium
 	- [Standard](btd6bot/plans/sanctuaryMediumStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1671,6 +1758,7 @@
 - Hard
 	- [Standard](btd6bot/plans/sanctuaryHardStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1688,6 +1776,7 @@
 			
 	- [Chimps](btd6bot/plans/sanctuaryHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Churchill
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1713,6 +1802,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/scrapyardHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1729,6 +1819,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/scrapyard_derbyHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1745,6 +1836,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/ship_captureHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Striker
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1765,6 +1857,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/skatesHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1781,6 +1874,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/skull_tweakHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1797,6 +1891,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/spa_pitsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1813,6 +1908,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/spice_islandHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Rosalia
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1832,6 +1928,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/spillwayHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Psi
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1854,6 +1951,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/spring_springHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Striker
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1870,6 +1968,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/streambedHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1886,6 +1985,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/sulfur_springsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1902,6 +2002,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/sunken_columnsHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1921,6 +2022,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/sunset_gulchHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Churchill
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1944,6 +2046,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/the_cabinHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1960,6 +2063,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/three_mines_'roundHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1976,6 +2080,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/tinkertonHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1992,6 +2097,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/town_centerHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2008,6 +2114,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/tree_stumpHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2024,6 +2131,7 @@
 - Easy
 	- [Standard](btd6bot/plans/tricky_tracksEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2037,6 +2145,7 @@
 			
 	- [Primary](btd6bot/plans/tricky_tracksEasyPrimary.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2049,6 +2158,7 @@
 - Hard
 	- [Standard](btd6bot/plans/tricky_tracksHardStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] Yes
 			-------------------------------------------------------------
@@ -2069,6 +2179,7 @@
 			
 	- [Alternate](btd6bot/plans/tricky_tracksHardAlternate.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] Yes
 			-------------------------------------------------------------
@@ -2088,6 +2199,7 @@
 			
 	- [Chimps](btd6bot/plans/tricky_tracksHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Etienne
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2111,6 +2223,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/undergroundHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2130,6 +2243,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/water_parkHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Quincy
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2146,6 +2260,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/winter_parkHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2162,6 +2277,7 @@
 - Easy
 	- [Standard](btd6bot/plans/workshopEasyStandard.py)
 
+			[Resolution] 1920x1080
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2178,6 +2294,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/workshopHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Gwen
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2201,6 +2318,7 @@
 - Hard
 	- [Chimps](btd6bot/plans/x_factorHardChimps.py)
 
+			[Resolution] 1920x1080
 			[Hero] Obyn
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
