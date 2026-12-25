@@ -1,5 +1,5 @@
 """
-[Resolution] 1920x1080
+[Resolution] -
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -25,19 +25,19 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            dart1 = Monkey("dart", 0.15078125, 0.7578703703704)
-            dart2 = Monkey("dart", 0.4153645833333, 0.8800925925926)
-            dart3 = Monkey("dart", 0.69453125, 0.9736111111111)
+            dart1 = Monkey("dart", 0.1466145833333, 0.7356481481481)
+            dart2 = Monkey("dart", 0.4080729166667, 0.8856481481481)
+            dart3 = Monkey("dart", 0.8236979166667, 0.9199074074074)
         elif round == 3:
-            dart4 = Monkey("dart", 0.8059895833333, 0.4763888888889)
+            dart4 = Monkey("dart", 0.8247395833333, 0.4337962962963)
             dart3.target("strong")
         elif round == 4:
             dart1.upgrade(["0-1-0"])
             dart2.upgrade(["0-1-0"])
         elif round == 5:
-            dart5 = Monkey("dart", 0.4153645833333, 0.8273148148148)
+            dart5 = Monkey("dart", 0.4830729166667, 0.9597222222222)
         elif round == 6:
-            engi1 = Monkey("engineer", 0.11328125, 0.7439814814815)
+            engi1 = Monkey("engineer", 0.10078125, 0.7347222222222)
         elif round == 9:
             Hero(0.75078125, 0.3143518518519)
             dart4.target("strong")
@@ -51,18 +51,18 @@ def play(data):
         elif round == 15:
             dart4.upgrade(["1-0-0"])
         elif round == 18:
-            spike1 = Monkey("spike", 0.0955729166667, 0.2625)
+            spike1 = Monkey("spike", 0.07890625, 0.2328703703704)
         elif round == 21:
-            spike2 = Monkey("spike", 0.5268229166667, 0.4347222222222)
+            spike2 = Monkey("spike", 0.5143229166667, 0.4791666666667)
         elif round == 25:
-            tack1 = Monkey("tack", 0.46953125, 0.8717592592593)
+            tack1 = Monkey("tack", 0.4830729166667, 0.8912037037037)
             tack1.upgrade(["0-0-1", "0-0-2"])
         elif round == 26:
             tack1.upgrade(["0-0-3", "1-0-3", "2-0-3"])
         elif round == 27:
-            alch1 = Monkey("alch", 0.5497395833333, 0.8236111111111)
+            alch1 = Monkey("alch", 0.5653645833333, 0.8513888888889)
             alch1.target("strong")
-            druid = Monkey("druid", 0.17578125, 0.8467592592593)
+            druid = Monkey("druid", 0.1684895833333, 0.8634259259259)
             druid.upgrade(["1-0-0"])
         elif round == 30:
             druid.upgrade(["1-1-0", "1-2-0"])

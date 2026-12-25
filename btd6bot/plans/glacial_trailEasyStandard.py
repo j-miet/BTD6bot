@@ -1,5 +1,5 @@
 """
-[Resolution] 1920x1080
+[Resolution] -
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -25,22 +25,16 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            engi_temp = Monkey("engineer", 0.1653645833333, 0.5032407407407)
-            dart_temp = Monkey("dart", 0.7153645833333, 0.6143518518519)
+            engi_temp = Monkey("engineer", 0.1533854166667, 0.5162037037037)
+            dart_temp = Monkey("dart", 0.72890625, 0.6430555555556)
         elif round == 6:
             engi_temp.sell()
-            Hero(0.1653645833333, 0.5032407407407)
-        elif round == 7:
-            dart_temp.sell()
-        elif round == 8:
-            dart = Monkey("dart", 0.12421875, 0.5060185185185)
-            dart.target("strong")
+            Hero(0.1533854166667, 0.5162037037037)
         elif round == 14:
-            engi = Monkey("engineer", 0.7153645833333, 0.6143518518519)
-            engi.upgrade(["1-0-0", "2-0-0"])
-            dart.upgrade(["0-1-0"])
+            engi = Monkey("engineer", 0.1018229166667, 0.3643518518519)
+            engi.upgrade(["0-1-0", "0-2-0", "1-2-0", "2-2-0"])
         elif round == 22:
-            druid = Monkey("druid", 0.6138020833333, 0.9550925925926)
+            druid = Monkey("druid", 0.8174479166667, 0.9365740740741)
             druid.upgrade(["0-1-0"])
         elif round == 23:
             druid.upgrade(["0-2-0"])
@@ -48,14 +42,15 @@ def play(data):
             druid.upgrade(["0-3-0"])
         elif round == 25:
             druid.upgrade(["1-3-0"])
+            dart_temp.sell()
         elif round == 31:
-            mortar = Monkey("mortar", 0.18046875, 0.9152777777778)
+            mortar = Monkey("mortar", 0.11015625, 0.8810185185185)
             mortar.special(1, 0.2372395833333, 0.449537037037)
         elif round == 32:
-            spike = Monkey("spike", 0.7533854166667, 0.6875)
+            spike = Monkey("spike", 0.7372395833333, 0.6384259259259)
             spike.upgrade(["0-0-1", "0-0-2"])
             spike.target("smart")
         elif round == 35:
             spike.upgrade(["0-0-3", "1-0-3", "2-0-3"])
         elif round == 39:
-            engi.upgrade(["3-0-0", "4-0-0", "4-1-0", "4-2-0"])
+            engi.upgrade(["3-2-0", "4-2-0"])

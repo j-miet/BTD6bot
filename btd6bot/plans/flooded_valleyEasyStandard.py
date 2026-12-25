@@ -1,11 +1,11 @@
 """
-[Resolution] 1920x1080
+[Resolution] -
 [Hero] -
 [Monkey Knowledge] -
 -------------------------------------------------------------
 ===Monkeys & upgrades required===
 sub 0-2-1
-boat 5-0-2
+boat 4-0-2
 _______________________________________
 """
 
@@ -20,9 +20,9 @@ def play(data):
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
             sub1 = Monkey("sub", 0.5559895833333, 0.8208333333333)
-            sub2 = Monkey("sub", 0.48203125, 0.1412037037037)
+            sub2 = Monkey("sub", 0.5018229166667, 0.1263888888889)
         elif round == 3:
-            boat = Monkey("boat", 0.5278645833333, 0.7717592592593)
+            boat = Monkey("boat", 0.5528645833333, 0.6837962962963)
         elif round == 6:
             sub1.upgrade(["0-0-1"])
         elif round == 8:

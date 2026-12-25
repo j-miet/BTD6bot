@@ -20,11 +20,11 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sniper1 = Monkey("sniper", 0.61640625, 0.7652777777778)
+            sniper1 = Monkey("sniper", 0.6153645833333, 0.7800925925926)
             sniper2 = Monkey("sniper", 0.65078125, 0.7930555555556)
             sniper2.target("strong")
         elif round == 3:
-            sniper3 = Monkey("sniper", 0.75703125, 0.9328703703704)
+            sniper3 = Monkey("sniper", 0.1330729166667, 0.8939814814815)
         elif round == 6:
             druid = Monkey("druid", 0.2330729166667, 0.4421296296296)
         elif round == 10:
