@@ -1187,11 +1187,12 @@ class Monkey:
             if self._placement_mode == self.PlacementMode.OFFSET:
                 kb_mouse.kb_input(self._get_hotkey())
                 if first_check:  # don't use offset on first click
-                    # cprint("")
                     kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True)
                 else:
+                    if i == 0:
+                        cprint("")
                     offsets = self.CLICK_OFFSETS[i]
-                    # cprint(f"- offset: ({offsets[0]}, {offsets[1]})")
+                    cprint(f"- offset ({offsets[0]}, {offsets[1]})")
                     kb_mouse.click((self._pos_x, self._pos_y), clicks=2, shifted=True, offset=offsets)
             else:  # elif self._placement_mode == self.PlacementMode.DEFAULT:
                 if first_check:

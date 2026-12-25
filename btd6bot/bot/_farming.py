@@ -1,9 +1,12 @@
 """Collection event farming"""
 
 from __future__ import annotations
+import sys
 import time
 
-from bot import kb_mouse
+from pynput import keyboard
+
+from bot import _maindata, kb_mouse, menu_start
 from bot.commands.hero import Hero
 from bot.locations import get_click, get_text
 from bot.ocr.ocr import weak_substring_check, strong_delta_check
@@ -42,7 +45,9 @@ def select_rewardplan() -> str:
     Returns:
         Map name. If no plan is found, return empty string.
     """
+    start: float = time.time()
     loop: bool = True
+
     cprint("Searching for main menu screen...")
     while loop:
         for letter in ("p", "l", "a", "y"):
@@ -55,8 +60,44 @@ def select_rewardplan() -> str:
     kb_mouse.click(get_click("menu", "menu_play"))
     time.sleep(0.4)
     kb_mouse.click(get_click("menu", "search_map"))
+    if _maindata.maindata["bot_vars"]["windowed"]:
+        loop = True
+        while time.time() - start <= menu_start.MAPSEARCH_LIMIT and loop:
+            for letter in ("s", "e", "a", "r", "c", "h"):
+                if weak_substring_check(letter, get_text("menu", "map_searchtext"), OCR_READER):
+                    search_found = 1
+                    loop = False
+                    break
+                else:
+                    time.sleep(0.3)
+
+        if not search_found:
+            search_found = 0
+            kb_mouse.click(get_click("menu", "search_map"), ignore_windowed=True)
+            start = time.time()
+            while time.time() - start <= menu_start.MAPSEARCH_LIMIT and loop:
+                for letter in ("s", "e", "a", "r", "c", "h"):
+                    if weak_substring_check(letter, get_text("menu", "map_searchtext"), OCR_READER):
+                        search_found = 1
+                        loop = False
+                        break
+                    else:
+                        time.sleep(0.3)
+            if not search_found:
+                return ""
+
     time.sleep(0.4)
-    kb_mouse.click(get_click("menu", "collection_bonusrewards"))
+    kb_mouse.click(get_click("menu", "search_map_bar"))
+    time.sleep(0.4)
+    # types "/COLLECTIONEVENT" to search bar, this shows map for each difficulty with collection reward enabled.
+    if sys.platform == "darwin":
+        pyautogui.write(map_str)
+    else:
+        keyboard.Controller().type("/COLLECTIONEVENT")
+
+    # old version clicked the reward button, however button location can change if golden bloons are enabled;
+    # for some reason this option is not always there.
+    # kb_mouse.click(get_click("menu", "collection_bonusrewards")) <-- old
     time.sleep(0.75)
 
     cprint("Selecting map with bonus rewards...")

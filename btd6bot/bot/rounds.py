@@ -215,6 +215,9 @@ class Rounds:
         cprint("--> Running...")
         kb_mouse.click((0.999, 0.01))  # closes any difficulty info pop-up window after entering a game.
         time.sleep(0.25)
+        # if apopalypse popup position matches an removable/activatable object, close it
+        kb_mouse.click(get_click("ingame", "hud_health"))
+        time.sleep(0.25)
         kb_mouse.click((0.999, 0.01))  # close monkey teams/golden bloons etc. popups.
         time.sleep(1)
         Rounds._check_gamesettings()

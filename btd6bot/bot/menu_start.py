@@ -213,33 +213,7 @@ def _reset_global_targeting() -> None:
     Monkey._elite_sniper = False
 
 
-def _update_external_variables(begin_r: int, end_r: int, record_res_x: int, record_res_y: int) -> None:
-    """Initializes all external class-level variables used within bot package.
-
-    This function should only be called by 'load'.
-
-    Args:
-        begin_r: First round.
-        end_r: Final round.
-    """
-    # reinitialize ocr mss object to prevent threading errors
-    reset_mss()
-
-    _maindata.maindata["internal"]["defeat_status"] = False
-    _maindata.maindata["internal"]["paused"] = False
-    _maindata.maindata["bot_vars"]["check_ingame_resolution"] = False
-    ScreenRes.update_shift(0, 0)  # shift must not be applied during menu navigation
-    ScreenRes.update_winpos_status("centered")
-
-    bot.hotkeys.generate_hotkeys(bot.hotkeys.hotkeys, _maindata.maindata["hotkeys"])
-
-    Rounds.begin_round, Rounds.end_round = begin_r, end_r
-    Rounds.exit_type = "defeat"
-    AutoStart.called_forward = False
-    PauseControl.pause_length = 0
-
-    _reset_global_targeting()
-
+def _init_resolution_data() -> None:
     bot_vars_dict = _maindata.maindata["bot_vars"]
     customres_val: bool = bot_vars_dict["check_resolution"]
     if customres_val:
@@ -275,14 +249,43 @@ def _update_external_variables(begin_r: int, end_r: int, record_res_x: int, reco
             winpos: tuple[int, ...] = tuple(map(int, bot_vars_dict["windowed_position"].split("x")))
             ScreenRes.update_winpos(winpos[0], winpos[1])
 
+
+def _update_external_variables(begin_r: int, end_r: int, recorded_res_x: int, recorded_res_y: int) -> None:
+    """Initializes all external class-level variables used within bot package.
+
+    This function should only be called by 'load'.
+
+    Args:
+        begin_r: First round.
+        end_r: Final round.
+    """
+    _maindata.maindata["internal"]["defeat_status"] = False
+    _maindata.maindata["internal"]["paused"] = False
+    _maindata.maindata["bot_vars"]["check_ingame_resolution"] = False
+    ScreenRes.update_shift(0, 0)  # shift must not be applied during menu navigation
+    ScreenRes.update_winpos_status("centered")
+
+    bot.hotkeys.generate_hotkeys(bot.hotkeys.hotkeys, _maindata.maindata["hotkeys"])
+
+    Rounds.begin_round, Rounds.end_round = begin_r, end_r
+    Rounds.exit_type = "defeat"
+    AutoStart.called_forward = False
+    PauseControl.pause_length = 0
+
+    _reset_global_targeting()
+
+    reset_mss()
+    _init_resolution_data()
+
     x, y = ScreenRes.get_res()
-    # use default placements if resolutions match, or if passed coordinates are <= (0, 0).
+
+    # use default placements if resolutions match, or if plan coordinates are <= (0, 0).
     # otherwise, use custom mode (e.g. add offsets)
-    if (int(x) == int(record_res_x) and int(y) == int(record_res_y)) or x <= 0 or y <= 0:
+    if (int(x) == int(recorded_res_x) and int(y) == int(recorded_res_y)) or recorded_res_x <= 0 or recorded_res_y <= 0:
         Monkey.set_placement_mode(Monkey.PlacementMode.DEFAULT)
     else:
         Monkey.set_placement_mode(Monkey.PlacementMode.OFFSET)
-        dprint("=> Monkey positions: offset mode enabled")
+        dprint("=> Plan res != bot res: offset mode enabled")
 
 
 def _start_plan() -> None:
@@ -304,6 +307,15 @@ def _start_plan() -> None:
             timer -= 1
     cprint()
     cprint("--> *Bot running*")
+
+
+def init_ocr_and_res_data() -> None:
+    """Handles ocr and resolution data initialization.
+
+    Should be called in farming mode before the first ocr check, that is, the main menu play button text check.
+    """
+    reset_mss()
+    _init_resolution_data()
 
 
 def load(

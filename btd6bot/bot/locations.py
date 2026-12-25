@@ -31,7 +31,7 @@ _DEFAULT_LOCATIONS: dict[str, Any] = {
             "heroscreen_scroll": (0.13203125, 0.649537037037),
             "hero_select": (0.5734375, 0.5592592592593),
             "menu_play": (0.5, 0.8657407407407),
-            "collection_bonusrewards": (0.7427083333333, 0.0444444444444),
+            "collection_bonusrewards": (0.7427083333333, 0.0444444444444), # obsolete, search_bar + search_map is better
             "search_map": (0.0395833333333, 0.1518518518519),
             "search_map_bar": (0.4338541666667, 0.0462962962963),
             "choose_map": (0.2817708333333, 0.3055555555556),
@@ -63,6 +63,7 @@ _DEFAULT_LOCATIONS: dict[str, Any] = {
             "dragdrop": (0.4427083333333, 0.2777777777778),
             "nudge": (0.4458333333333, 0.412962962963),
             "autostart": (0.6697916666667, 0.2796296296296),
+            "hud_health": (0.05390625, 0.0412037037037),
             "hints": (0.6765625, 0.3509259259259),
             "next_button": (0.5, 0.85),
             "home_button": (0.37, 0.78),
@@ -193,6 +194,8 @@ CLICK (2-tuple):
             Nudge mode setting.
         autostart:
             Autostart setting.
+        hud_health:
+            Center of heart/health icon in top-left hud.
         hints:
             Game hints setting.
         next_button:

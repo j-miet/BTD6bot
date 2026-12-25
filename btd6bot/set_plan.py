@@ -209,16 +209,17 @@ def get_recording_res_from_plan(plan_text: list[str]) -> tuple[int, int]:
     for line in plan_text:
         if "[Resolution]" in line:
             res_string: str = line[12:].strip()
-            if res_string.startswith("-"):
+            if res_string.find("-") >= 0:
                 return (0, 0)
 
             if len(res_string) > 0 and res_string.find("x") >= 0:
                 res_vals: list[str] = res_string.split("x")
-                x: int = res_vals[0]
-                y: int = res_vals[1]
-                return (x, y)
-
+                x: int = int(res_vals[0])
+                y: int = int(res_vals[1])
+                if x >= 0 and y >= 0:
+                    return (x, y)
             break
+
     return (0, 0)
 
 
@@ -274,12 +275,13 @@ def plan_setup(plan: str, farming: bool = False) -> bool:
         cprint(e)
         return False
 
+    plan_file_name = plan + ".py"
+    with open(pathlib.Path(__file__).parent / "plans" / plan_file_name) as plan_file:
+        plan_text = plan_data.list_format(plan_file.readlines())
+
     if farming:
-        plan_run(plan, plan_module, (*info, "-", True))
+        plan_run(plan, plan_module, (*info, "-", *get_recording_res_from_plan(plan_text), True))
     else:
-        plan_file_name = plan + ".py"
-        with open(pathlib.Path(__file__).parent / "plans" / plan_file_name) as plan_file:
-            plan_text = plan_data.list_format(plan_file.readlines())
         plan_run(
             plan,
             plan_module,
