@@ -20,7 +20,7 @@ def pixel_position(sx: float, sy: float) -> tuple[int, int]:
         Converted pixel coordinates as a tuple.
     """
     res_x, res_y = pyautogui.size()
-    px, py = round(res_x * sx), round(res_y * sy)
+    px, py = int(res_x * sx), int(res_y * sy)
     return px, py
 
 

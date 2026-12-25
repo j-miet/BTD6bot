@@ -329,5 +329,5 @@ def run() -> None:
         "=>Bot will next enter 'spa pits' map in sandbox mode."
     )
 
-    reset_mss()
+    reset_mss() # no need to call menu_start.init_ocr_and_res_data(); resolution is already above.
     _adjust_upg_deltas(monkey_list, delta)

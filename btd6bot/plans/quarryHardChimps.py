@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -22,13 +23,13 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            hero = Hero(0.3005208333333, 0.4944444444444)
+            hero = Hero(0.30078125, 0.4949074074074)
         elif round == 9:
-            sniper1 = Monkey("sniper", 0.4453125, 0.062962962963)
+            sniper1 = Monkey("sniper", 0.4455729166667, 0.0634259259259)
             sniper1.target("strong")
         elif round == 15:
-            heli1 = Monkey("heli", 0.5223958333333, 0.4462962962963)
-            heli1.special(1, 0.1578125, 0.4888888888889)
+            heli1 = Monkey("heli", 0.52265625, 0.4467592592593)
+            heli1.special(1, 0.1580729166667, 0.4893518518519)
         elif round == 19:
             heli1.upgrade(["1-0-0"])
         elif round == 21:
@@ -36,12 +37,12 @@ def play(data):
         elif round == 27:
             heli1.upgrade(["3-0-0"])
         elif round == 31:
-            village1 = Monkey("village", 0.4234375, 0.4666666666667)
+            village1 = Monkey("village", 0.4236979166667, 0.4671296296296)
             village1.upgrade(["0-1-0"])
         elif round == 35:
             village1.upgrade(["0-2-0"])
         elif round == 36:
-            heli2 = Monkey("heli", 0.3338541666667, 0.3259259259259)
+            heli2 = Monkey("heli", 0.3341145833333, 0.3263888888889)
         elif round == 37:
             heli2.upgrade(["1-0-0", "2-0-0"])
         elif round == 38:
@@ -62,7 +63,7 @@ def play(data):
         elif round == 94:
             heli2.upgrade(["2-0-5"])
         elif round == 95:
-            glue1 = Monkey("glue", 0.3713541666667, 0.4851851851852)
+            glue1 = Monkey("glue", 0.3716145833333, 0.4856481481481)
             glue1.upgrade(["0-1-0", "0-2-0", "0-2-1", "0-2-2", "0-2-3"])
         elif round == 96:
             glue1.upgrade(["0-2-4"])

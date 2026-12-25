@@ -1,4 +1,5 @@
 """
+[Resolution] -
 [Hero] -
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -23,15 +24,15 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            sniper = Monkey("sniper", 0.4348958333333, 0.2018518518519)
-            sniper2 = Monkey("sniper", 0.4473958333333, 0.2703703703704)
+            sniper = Monkey("sniper", 0.3986979166667, 0.1356481481481)
+            sniper2 = Monkey("sniper", 0.41640625, 0.2597222222222)
             sniper2.target("strong")
         elif round == 3:
-            sub = Monkey("sub", 0.6546875, 0.4888888888889)
+            sub = Monkey("sub", 0.6622395833333, 0.4375)
         elif round == 4:
             sub.upgrade(["1-0-0"])
         elif round == 6:
-            dart = Monkey("dart", 0.2307291666667, 0.5555555555556)
+            dart = Monkey("dart", 0.22578125, 0.5782407407407)
         elif round == 8:
             sub.upgrade(["2-0-0"])
         elif round == 9:
@@ -41,7 +42,7 @@ def play(data):
         elif round == 14:
             dart.upgrade(["0-0-1"])
         elif round == 18:
-            ace = Monkey("ace", 0.4515625, 0.7907407407407)
+            ace = Monkey("ace", 0.45078125, 0.8060185185185)
             ace.upgrade(["0-0-1"])
         elif round == 23:
             sniper.upgrade(["0-1-0"])
@@ -52,12 +53,14 @@ def play(data):
             ace.upgrade(["0-0-3"])
         elif round == 31:
             ace.upgrade(["1-0-3", "2-0-3"])
+        elif round == 33:
+            sniper.upgrade(["0-2-0", "0-2-1"])
         elif round == 34:
-            sniper.upgrade(["0-2-0", "0-2-1", "0-2-2"])
+            sniper.upgrade(["0-2-2"])
         elif round == 36:
             sniper.upgrade(["0-2-3"])
         elif round == 37:
-            alch = Monkey("alch", 0.4640625, 0.8814814814815)
+            alch = Monkey("alch", 0.44140625, 0.9134259259259)
             alch.upgrade(["1-0-0", "2-0-0"])
         elif round == 38:
             alch.upgrade(["3-0-0"])

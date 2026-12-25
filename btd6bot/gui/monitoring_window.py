@@ -503,7 +503,12 @@ class MonitoringWindow:
         if os.path.exists(gui_paths.FILES_PATH / ".temp_upg_deltas.json"):
             os.remove(gui_paths.FILES_PATH / ".temp_upg_deltas.json")
         if self.farming == "On":
+            from bot.menu_start import init_ocr_and_res_data # local import to avoid easyocr initialization
+
             set_plan.farming_print()
+
+            init_ocr_and_res_data()
+
             if not set_plan.select_defaulthero():
                 cprint("\n#####Unable to select default hero, bot terminated#####")
                 self.monitor_run_button["text"] = "Run"

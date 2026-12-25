@@ -96,7 +96,7 @@ def pixel_position(xy: tuple[float, float]) -> tuple[int, int]:
     Returns:
         Pixel coordinates as a tuple.
     """
-    x, y = round(WIDTH * xy[0]), round(HEIGHT * xy[1])
+    x, y = int(WIDTH * xy[0]), int(HEIGHT * xy[1])
     return (x, y)
 
 
@@ -110,7 +110,7 @@ def scalar_position(real_pos: tuple[int, int]) -> tuple[float, float]:
         Tuple of scalar coordinates.
     """
     ROUNDING = 13
-    scalar_x, scalar_y = round(real_pos[0] / WIDTH, ROUNDING), round(real_pos[1] / HEIGHT, ROUNDING)
+    scalar_x, scalar_y = round(real_pos[0] + 0.5 / WIDTH, ROUNDING), round(real_pos[1] + 0.5 / HEIGHT, ROUNDING)
     return (scalar_x, scalar_y)
 
 

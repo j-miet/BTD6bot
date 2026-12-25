@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Benjamin
 [Monkey Knowledge] Yes
 -------------------------------------------------------------
@@ -24,19 +25,19 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            dart1 = Monkey("dart", 0.3057291666667, 0.3916666666667)
-            dart2 = Monkey("dart", 0.5588541666667, 0.6037037037037)
-            dart3 = Monkey("dart", 0.2583333333333, 0.7472222222222)
-            dart4 = Monkey("dart", 0.6109375, 0.2518518518519)
+            dart1 = Monkey("dart", 0.3059895833333, 0.3921296296296)
+            dart2 = Monkey("dart", 0.5591145833333, 0.6041666666667)
+            dart3 = Monkey("dart", 0.25859375, 0.7476851851852)
+            dart4 = Monkey("dart", 0.6111979166667, 0.2523148148148)
         elif round == 9:
-            hero = Hero(0.0671875, 0.8398148148148)
+            hero = Hero(0.0674479166667, 0.8402777777778)
         elif round == 11:
-            druid1 = Monkey("druid", 0.6614583333333, 0.6018518518519)
+            druid1 = Monkey("druid", 0.66171875, 0.6023148148148)
             druid1.upgrade(["0-1-0"])
         elif round == 12:
             druid1.upgrade(["0-2-0"])
         elif round == 14:
-            druid2 = Monkey("druid", 0.2145833333333, 0.7453703703704)
+            druid2 = Monkey("druid", 0.21484375, 0.7458333333333)
         elif round == 16:
             druid1.upgrade(["0-3-0"])
         elif round == 17:
@@ -52,19 +53,19 @@ def play(data):
         elif round == 25:
             dart2.upgrade(["0-0-3"])
         elif round == 27:
-            mermonkey1 = Monkey("mermonkey", 0.2125, 0.5953703703704)
+            mermonkey1 = Monkey("mermonkey", 0.2127604166667, 0.5958333333333)
             mermonkey1.upgrade(["1-0-0", "2-0-0"])
         elif round == 29:
             mermonkey1.upgrade(["3-0-0", "3-0-1"])
         elif round == 31:
-            spike1 = Monkey("spike", 0.6135416666667, 0.4685185185185)
+            spike1 = Monkey("spike", 0.6138020833333, 0.4689814814815)
         elif round == 32:
             spike1.upgrade(["0-0-1", "0-0-2"])
             spike1.target("smart")
         elif round == 37:
             mermonkey1.upgrade(["4-0-1", "4-0-2"])
         elif round == 38:
-            spike2 = Monkey("spike", 0.2588541666667, 0.5916666666667)
+            spike2 = Monkey("spike", 0.2591145833333, 0.5921296296296)
             spike2.upgrade(["0-0-1", "0-0-2"])
             spike2.target("smart")
         elif round == 39:
@@ -75,7 +76,7 @@ def play(data):
             spike2.upgrade(["2-0-2", "2-0-3"])
         elif round == 45:
             spike2.upgrade(["2-0-4"])
-            mermonkey2 = Monkey("mermonkey", 0.6640625, 0.4018518518519)
+            mermonkey2 = Monkey("mermonkey", 0.6643229166667, 0.4023148148148)
         elif round == 46:
             mermonkey2.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 47:
@@ -84,15 +85,15 @@ def play(data):
             mermonkey2.upgrade(["4-0-2"])
         elif round == 50:
             druid2.upgrade(["1-4-0"])
-            farm1 = Monkey("farm", 0.2145833333333, 0.8435185185185)
-            move_cursor(0.2145833333333, 0.8435185185185)
+            farm1 = Monkey("farm", 0.21484375, 0.8439814814815)
+            move_cursor(0.21484375, 0.8439814814815)
         elif round == 51:
             farm1.upgrade(["1-0-0", "2-0-0"])
         elif round == 53:
             farm1.upgrade(["2-0-1", "2-0-2", "2-0-3"])
         elif round == 55:
             druid1.upgrade(["1-4-0"])
-            spike3 = Monkey("spike", 0.6135416666667, 0.3944444444444)
+            spike3 = Monkey("spike", 0.6138020833333, 0.3949074074074)
             spike3.upgrade(["0-0-1", "0-0-2"])
             spike3.target("smart")
         elif round == 57:
@@ -100,7 +101,7 @@ def play(data):
         elif round == 58:
             spike3.upgrade(["0-0-4", "1-0-4", "2-0-4"])
         elif round == 59:
-            spike4 = Monkey("spike", 0.2588541666667, 0.5175925925926)
+            spike4 = Monkey("spike", 0.2591145833333, 0.5180555555556)
             spike4.upgrade(["1-0-0", "2-0-0"])
         elif round == 60:
             spike4.upgrade(["2-0-1", "2-0-2"])
@@ -113,16 +114,16 @@ def play(data):
             spike1.upgrade(["4-0-2"])
         elif round == 75:
             mermonkey1.upgrade(["5-0-2"])
-            mermonkey3 = Monkey("mermonkey", 0.6119791666667, 0.9185185185185)
+            mermonkey3 = Monkey("mermonkey", 0.6122395833333, 0.9189814814815)
             mermonkey3.upgrade(["0-0-1", "0-0-2"])
-            mermonkey4 = Monkey("mermonkey", 0.6140625, 0.7657407407407)
+            mermonkey4 = Monkey("mermonkey", 0.6143229166667, 0.7662037037037)
             mermonkey4.upgrade(["0-0-1", "0-0-2"])
-            mermonkey5 = Monkey("mermonkey", 0.7020833333333, 0.7611111111111)
+            mermonkey5 = Monkey("mermonkey", 0.70234375, 0.7615740740741)
             mermonkey5.upgrade(["0-0-1", "0-0-2"])
         elif round == 76:
-            mermonkey6 = Monkey("mermonkey", 0.7640625, 0.5944444444444)
+            mermonkey6 = Monkey("mermonkey", 0.7643229166667, 0.5949074074074)
             mermonkey6.upgrade(["0-0-1", "0-0-2"])
-            mermonkey7 = Monkey("mermonkey", 0.7635416666667, 0.4185185185185)
+            mermonkey7 = Monkey("mermonkey", 0.7638020833333, 0.4189814814815)
             mermonkey7.upgrade(["0-0-1", "0-0-2"])
-            mermonkey8 = Monkey("mermonkey", 0.6671875, 0.2453703703704)
+            mermonkey8 = Monkey("mermonkey", 0.6674479166667, 0.2458333333333)
             mermonkey8.upgrade(["0-0-1", "0-0-2"])

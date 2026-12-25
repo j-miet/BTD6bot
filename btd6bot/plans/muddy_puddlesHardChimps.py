@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Rosalia
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -15,6 +16,8 @@ village 2-2-2
 
 engineer 0-0-0
 _______________________________________
+*NOT WORKING*
+Rosalia was reworked in Update 58, there was an undocumented range nerf which makes lead popping on round 28 impossible.
 """
 
 from ._plan_imports import *
@@ -28,12 +31,12 @@ def play(data):
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
             change_autostart()
-            boat = Monkey("boat", 0.325, 0.6259259259259)
+            boat = Monkey("boat", 0.3252604166667, 0.6263888888889)
             boat.target("strong")
             forward()
             wait(9)
             boat.target("first")
-            sniper = Monkey("sniper", 0.1609375, 0.1388888888889)
+            sniper = Monkey("sniper", 0.1611979166667, 0.1393518518519)
             end_round()
         elif round == 7:
             wait(12)
@@ -41,7 +44,7 @@ def play(data):
             sniper.target("strong")
             end_round()
         elif round == 8:
-            boomer1 = Monkey("boomer", 0.6911458333333, 0.3444444444444)
+            boomer1 = Monkey("boomer", 0.69140625, 0.3449074074074)
             boomer1.target("last")
             boomer1.special(1)
             boat.target("first")
@@ -52,15 +55,15 @@ def play(data):
             end_round(6)
         elif round == 10:
             sniper.target("strong")
-            engineer1 = Monkey("engineer", 0.6182291666667, 0.5018518518519)
+            engineer1 = Monkey("engineer", 0.6184895833333, 0.5023148148148)
             end_round(7)
         elif round == 11:
-            boomer2 = Monkey("boomer", 0.2432291666667, 0.362962962963)
+            boomer2 = Monkey("boomer", 0.2434895833333, 0.3634259259259)
             end_round()
         elif round == 12:
             end_round(8)
         elif round == 13:
-            sub = Monkey("sub", 0.4317708333333, 0.6388888888889)
+            sub = Monkey("sub", 0.43203125, 0.6393518518519)
             sub.upgrade(["1-0-0"])
             end_round(2)
         elif round == 14:
@@ -102,20 +105,20 @@ def play(data):
         elif round == 26:
             end_round(7)
         elif round == 27:
-            hero = Hero(0.4401041666667, 0.3481481481481)
+            hero = Hero(0.4486979166667, 0.3486111111111)
             wait(6)
             hero.special(1)
-            hero.special(2, 0.5984375, 0.2666666666667)
+            hero.special(2, 0.5903645833333, 0.299537037037)
             end_round()
         elif round == 28:
             end_round(5)
         elif round == 29:
             wait(7)
-            hero.special(2, 0.3776041666667, 0.2324074074074)
+            hero.special(2, 0.3778645833333, 0.2328703703704)
             end_round()
         elif round == 30:
             wait(6)
-            hero.special(2, 0.2786458333333, 0.4046296296296)
+            hero.special(2, 0.30703125, 0.3958333333333)
             hero.special(1)
             end_round()
         elif round == 31:
@@ -124,25 +127,25 @@ def play(data):
         elif round == 32:
             end_round(12)
         elif round == 33:
-            hero.special(2, 0.6005208333333, 0.275)
-            village1 = Monkey("village", 0.4223958333333, 0.4916666666667)
+            hero.special(2, 0.5903645833333, 0.299537037037)
+            village1 = Monkey("village", 0.42265625, 0.4921296296296)
             village1.upgrade(["0-0-1", "0-0-2"])
             end_round(8)
         elif round == 34:
             sub.upgrade(["2-0-3"])
-            hero.special(2, 0.4765625, 0.2768518518519)
+            hero.special(2, 0.4768229166667, 0.2773148148148)
             end_round(6)
         elif round == 35:
             wait(10)
-            hero.special(2, 0.4067708333333, 0.3194444444444)
+            hero.special(2, 0.40703125, 0.3199074074074)
             hero.special(1)
             end_round(3)
         elif round == 36:
-            village2 = Monkey("village", 0.4848958333333, 0.4916666666667)
-            alch = Monkey("alch", 0.5046875, 0.6287037037037)
+            village2 = Monkey("village", 0.48515625, 0.4921296296296)
+            alch = Monkey("alch", 0.5049479166667, 0.6291666666667)
             alch.upgrade(["1-0-0", "2-0-0"])
             sniper.upgrade(["0-1-0"])
-            hero.special(2, 0.2625, 0.4231481481481)
+            hero.special(2, 0.30703125, 0.3958333333333)
             end_round(2)
         elif round == 37:
             wait(18)
@@ -152,7 +155,7 @@ def play(data):
             hero.special(1)
             alch.upgrade(["3-0-0", "3-0-1"])
             wait(6)
-            hero.special(2, 0.6052083333333, 0.35)
+            hero.special(2, 0.5903645833333, 0.299537037037)
             hero.special(1)
             end_round(3)
         elif round == 39:
@@ -162,13 +165,13 @@ def play(data):
             ability(1, 0.75)
             end_round(5)
         elif round == 41:
-            ace = Monkey("ace", 0.51875, 0.4)
+            ace = Monkey("ace", 0.5190104166667, 0.400462962963)
             ace.upgrade(["0-0-1", "0-0-2"])
-            ace.center(0.421875, 0.9990740740741)
+            ace.center(0.4221354166667, 0.999537037037)
             end_round(16)
         elif round == 42:
             ace.upgrade(["0-0-3", "1-0-3"])
-            hero.special(2, 0.259375, 0.3907407407407)
+            hero.special(2, 0.30703125, 0.3958333333333)
             end_round(3)
         elif round == 43:
             ability(2, 1)
@@ -184,14 +187,14 @@ def play(data):
         elif round == 49:
             ability(2, 4)
             wait(15)
-            hero.special(2, 0.3848958333333, 0.4240740740741)
+            hero.special(2, 0.38515625, 0.424537037037)
             hero.special(1)
             end_round(3)
         elif round == 50:
             end_round(15)
         elif round == 51:
             wait(7)
-            hero.special(2, 0.6088541666667, 0.3574074074074)
+            hero.special(2, 0.5903645833333, 0.299537037037)
             hero.special(1)
             end_round(3)
         elif round == 52:
@@ -199,13 +202,13 @@ def play(data):
             end_round(6)
         elif round == 53:
             wait(15)
-            hero.special(2, 0.3072916666667, 0.2)
+            hero.special(2, 0.3158854166667, 0.2671296296296)
             hero.target("strong")
             end_round()
         elif round == 54:
             ability(1, 1.5)
             wait(7)
-            hero.special(2, 0.2625, 0.4055555555556)
+            hero.special(2, 0.30703125, 0.3958333333333)
             hero.target("first")
             end_round(3)
         elif round == 55:
@@ -220,11 +223,11 @@ def play(data):
         elif round == 80:
             ability(2, 7)
             wait(6)
-            hero.special(2, 0.4875, 0.2259259259259)
+            hero.special(2, 0.4877604166667, 0.2263888888889)
             end_round(3)
         elif round == 81:
             wait(15)
-            hero.special(2, 0.6078125, 0.2962962962963)
+            hero.special(2, 0.5903645833333, 0.299537037037)
             end_round(3)
         elif round == 82:
             ability(1, 8)
@@ -232,31 +235,31 @@ def play(data):
             end_round(10)
         elif round == 83:
             wait(19)
-            hero.special(2, 0.3291666666667, 0.2851851851852)
+            hero.special(2, 0.3294270833333, 0.2856481481481)
             end_round(3)
         elif round == 84:
             ability(1, 4)
             wait(12)
-            hero.special(2, 0.2614583333333, 0.4166666666667)
+            hero.special(2, 0.26171875, 0.4171296296296)
             end_round()
         elif round == 85:
             ability(3, 4.5)
             ability(2, 5.5)
             ability(1, 6.5)
             wait(10)
-            hero.special(2, 0.2760416666667, 0.2222222222222)
+            hero.special(2, 0.2763020833333, 0.2226851851852)
             end_round(3)
         elif round == 86:
             wait(17)
-            hero.special(2, 0.490625, 0.2666666666667)
+            hero.special(2, 0.4908854166667, 0.2671296296296)
             end_round(3)
         elif round == 87:
             ability(3, 7)
             ability(2, 7.5)
             ability(1, 7.5)
             wait(8)
-            hero.special(2, 0.6161458333333, 0.3537037037037)
-            ace.center(0.6791666666667, 0.9990740740741)
+            hero.special(2, 0.61640625, 0.3541666666667)
+            ace.center(0.6794270833333, 0.999537037037)
             end_round()
         elif round == 88:
             ace.upgrade(["2-0-5"])
@@ -264,4 +267,4 @@ def play(data):
         elif round == 89:
             change_autostart()
         elif round == 90:
-            ace.center(0.4166666666667, 0.9990740740741)
+            ace.center(0.4169270833333, 0.999537037037)

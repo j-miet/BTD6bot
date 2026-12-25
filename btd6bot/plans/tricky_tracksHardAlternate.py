@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Etienne
 [Monkey Knowledge] Yes
 -------------------------------------------------------------
@@ -27,23 +28,23 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            hero = Hero(0.45625, 0.5607407407407)
-            dart1 = Monkey("dart", 0.3479166666667, 0.3951851851852)
+            hero = Hero(0.4565104166667, 0.5615740740741)
+            dart1 = Monkey("dart", 0.3481770833333, 0.3958333333333)
         elif round == 5:
-            ninja1 = Monkey("ninja", 0.5020833333333, 0.5574074074074)
+            ninja1 = Monkey("ninja", 0.50234375, 0.5578703703704)
         elif round == 6:
             dart1.upgrade(["0-0-1", "0-0-2"])
         elif round == 8:
-            sniper1 = Monkey("sniper", 0.775, 0.6064814814815)
+            sniper1 = Monkey("sniper", 0.7752604166667, 0.6069444444444)
             sniper1.target("strong")
         elif round == 10:
             sniper1.upgrade(["1-0-0"])
         elif round == 11:
-            ninja2 = Monkey("ninja", 0.3567708333333, 0.4598148148148)
+            ninja2 = Monkey("ninja", 0.35703125, 0.4606481481481)
         elif round == 12:
             sniper1.upgrade(["1-1-0"])
         elif round == 14:
-            boomer1 = Monkey("boomer", 0.3953125, 0.4109259259259)
+            boomer1 = Monkey("boomer", 0.3955729166667, 0.4115740740741)
             boomer1.upgrade(["0-0-1"])
         elif round == 15:
             ability(1)
@@ -55,7 +56,7 @@ def play(data):
         elif round == 19:
             boomer1.upgrade(["3-0-2"])
         elif round == 21:
-            boomer2 = Monkey("boomer", 0.4671875, 0.6283333333333)
+            boomer2 = Monkey("boomer", 0.4674479166667, 0.6291666666667)
             boomer2.upgrade(["0-0-1"])
         elif round == 23:
             boomer2.upgrade(["0-0-2", "1-0-2"])
@@ -70,11 +71,11 @@ def play(data):
         elif round == 34:
             boomer2.upgrade(["4-0-2"])
         elif round == 35:
-            engi1 = Monkey("engineer", 0.3932291666667, 0.3481481481481)
+            engi1 = Monkey("engineer", 0.3934895833333, 0.3486111111111)
         elif round == 36:
             engi1.upgrade(["0-1-0", "1-1-0", "1-2-0", "2-2-0"])
         elif round == 37:
-            engi2 = Monkey("engineer", 0.4255208333333, 0.6296296296296)
+            engi2 = Monkey("engineer", 0.42578125, 0.6300925925926)
             engi2.upgrade(["0-1-0", "1-1-0", "1-2-0", "2-2-0"])
         elif round == 38:
             engi2.upgrade(["3-2-0"])
@@ -90,8 +91,8 @@ def play(data):
         elif round == 43:
             ability(1)
         elif round == 44:
-            farm1 = Monkey("farm", 0.8104166666667, 0.8037037037037)
-            move_cursor(0.8104166666667, 0.8037037037037)
+            farm1 = Monkey("farm", 0.8106770833333, 0.8041666666667)
+            move_cursor(0.8106770833333, 0.8041666666667)
             farm1.upgrade(["1-0-0", "2-0-0"])
         elif round == 45:
             farm1.upgrade(["2-0-1", "2-0-2"])
@@ -115,13 +116,13 @@ def play(data):
             ability(2)
             ninja1.upgrade(["4-0-2"])
         elif round == 56:
-            farm2 = Monkey("farm", 0.7208333333333, 0.9185185185185)
-            move_cursor(0.7208333333333, 0.9185185185185)
+            farm2 = Monkey("farm", 0.72109375, 0.9189814814815)
+            move_cursor(0.72109375, 0.9189814814815)
             farm2.upgrade(["1-0-0", "2-0-0"])
         elif round == 57:
             farm2.upgrade(["2-0-1", "2-0-2", "2-0-3"])
         elif round == 58:
-            sniper2 = Monkey("sniper", 0.7036458333333, 0.6935185185185)
+            sniper2 = Monkey("sniper", 0.70390625, 0.6939814814815)
         elif round == 59:
             sniper2.upgrade(["1-0-0", "1-0-1", "1-0-2", "2-2-0"])
         elif round == 60:
@@ -129,25 +130,25 @@ def play(data):
         elif round == 61:
             sniper2.upgrade(["4-0-2"])
         elif round == 62:
-            mermonkey1 = Monkey("mermonkey", 0.5322916666667, 0.5185185185185)
+            mermonkey1 = Monkey("mermonkey", 0.5325520833333, 0.5189814814815)
             mermonkey1.upgrade(["1-0-0", "1-0-1", "2-0-1", "2-0-2"])
         elif round == 63:
             mermonkey1.upgrade(["3-0-2"])
-            mermonkey2 = Monkey("mermonkey", 0.4369791666667, 0.3444444444444)
+            mermonkey2 = Monkey("mermonkey", 0.4372395833333, 0.3449074074074)
             mermonkey2.upgrade(["1-0-0", "1-0-1", "2-0-1", "3-0-1", "3-0-2"])
         elif round == 65:
             mermonkey1.upgrade(["4-0-2"])
         elif round == 67:
             mermonkey2.upgrade(["4-0-2"])
         elif round == 68:
-            mermonkey3 = Monkey("mermonkey", 0.6307291666667, 0.4064814814815)
+            mermonkey3 = Monkey("mermonkey", 0.6309895833333, 0.4069444444444)
             mermonkey3.upgrade(["0-0-1", "0-0-2"])
         elif round == 69:
-            mermonkey4 = Monkey("mermonkey", 0.5213541666667, 0.2296296296296)
+            mermonkey4 = Monkey("mermonkey", 0.5216145833333, 0.2300925925926)
             mermonkey4.upgrade(["0-0-1", "0-0-2"])
         elif round == 70:
             ability(2)
-            sniper3 = Monkey("sniper", 0.8208333333333, 0.5416666666667)
+            sniper3 = Monkey("sniper", 0.82109375, 0.5421296296296)
             sniper3.upgrade(["0-1-0", "0-1-1", "0-2-1", "0-2-2"])
         elif round == 71:
             sniper3.upgrade(["0-2-3"])

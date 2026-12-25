@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Gwen
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -29,22 +30,22 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            dart1 = Monkey("dart", 0.1161458333333, 0.5759259259259)
+            dart1 = Monkey("dart", 0.11640625, 0.5763888888889)
             dart1.target("last")
-            dart2 = Monkey("dart", 0.3140625, 0.4648148148148)
+            dart2 = Monkey("dart", 0.3143229166667, 0.4652777777778)
             dart2.target("strong")
-            dart3 = Monkey("dart", 0.3484375, 0.4648148148148)
+            dart3 = Monkey("dart", 0.3486979166667, 0.4652777777778)
         elif round == 7:
-            dart4 = Monkey("dart", 0.0817708333333, 0.5759259259259)
+            dart4 = Monkey("dart", 0.08203125, 0.5763888888889)
             dart4.target("strong")
         elif round == 10:
-            druid1 = Monkey("druid", 0.4911458333333, 0.5796296296296)
+            druid1 = Monkey("druid", 0.49140625, 0.5800925925926)
             dart2.target("first")
             dart4.target("first")
         elif round == 14:
-            spike = Monkey("spike", 0.83125, 0.6611111111111)
+            spike = Monkey("spike", 0.8315104166667, 0.6615740740741)
         elif round == 17:
-            hero = Hero(0.5307291666667, 0.4611111111111)
+            hero = Hero(0.5309895833333, 0.4615740740741)
         elif round == 19:
             spike.upgrade(["0-0-1", "0-0-2"])
             spike.target("close")
@@ -64,10 +65,10 @@ def play(data):
         elif round == 37:
             spike.upgrade(["1-0-4"])
         elif round == 39:
-            village1 = Monkey("village", 0.7317708333333, 0.637037037037)
+            village1 = Monkey("village", 0.73203125, 0.6375)
             village1.upgrade(["0-0-1", "0-0-2"])
         elif round == 40:
-            alch1 = Monkey("alch", 0.7619791666667, 0.5796296296296)
+            alch1 = Monkey("alch", 0.7622395833333, 0.5800925925926)
             alch1.upgrade(["1-0-0", "2-0-0"])
         elif round == 41:
             alch1.upgrade(["3-0-0", "3-0-1"])
@@ -76,7 +77,7 @@ def play(data):
         elif round == 45:
             alch1.upgrade(["4-0-1"])
         elif round == 46:
-            spike2 = Monkey("spike", 0.8317708333333, 0.587037037037)
+            spike2 = Monkey("spike", 0.83203125, 0.5875)
         elif round == 47:
             spike2.upgrade(["1-0-0", "2-0-0"])
         elif round == 48:
@@ -84,25 +85,25 @@ def play(data):
         elif round == 52:
             spike2.upgrade(["4-2-0"])
         elif round == 54:
-            village2 = Monkey("village", 0.6276041666667, 0.3888888888889)
+            village2 = Monkey("village", 0.6278645833333, 0.3893518518519)
             village2.upgrade(["0-0-1", "0-0-2"])
         elif round == 56:
-            tack = Monkey("tack", 0.5317708333333, 0.4037037037037)
+            tack = Monkey("tack", 0.53203125, 0.4041666666667)
         elif round == 57:
             tack.upgrade(["1-0-0", "2-0-0", "2-0-1", "2-0-2", "2-0-3", "2-0-4"])
         elif round == 58:
-            alch2 = Monkey("alch", 0.5317708333333, 0.3518518518519)
+            alch2 = Monkey("alch", 0.53203125, 0.3523148148148)
             alch2.upgrade(["1-0-0", "2-0-0", "3-0-0", "3-1-0", "3-2-0"])
         elif round == 59:
             village2.upgrade(["1-0-2", "2-0-2"])
         elif round == 60:
-            ice = Monkey("ice", 0.6171875, 0.3111111111111)
+            ice = Monkey("ice", 0.6174479166667, 0.3115740740741)
         elif round == 61:
             ice.upgrade(["1-0-0", "2-0-0", "3-0-0"])
         elif round == 62:
             ice.upgrade(["4-0-0", "4-1-0"])
         elif round == 71:
-            hero.special(1, 0.5744791666667, 0.5055555555556)
+            hero.special(1, 0.5747395833333, 0.5060185185185)
             ability(1, 2)
         elif round == 75:
             tack.upgrade(["2-0-5"])
@@ -112,7 +113,7 @@ def play(data):
         elif round == 78:
             ability(2, 3.5)
             alch2.upgrade(["4-2-0"])
-            glue = Monkey("glue", 0.6171875, 0.2592592592593)
+            glue = Monkey("glue", 0.6174479166667, 0.2597222222222)
             glue.upgrade(["0-1-0", "0-1-1", "0-1-2", "0-1-3"])
             glue.target("strong")
         elif round == 85:
@@ -120,20 +121,20 @@ def play(data):
         elif round == 88:
             glue.upgrade(["0-1-4", "0-2-4"])
         elif round == 92:
-            mortar = Monkey("mortar", 0.7192708333333, 0.8342592592593)
-            mortar.special(1, 0.5734375, 0.1898148148148)
+            mortar = Monkey("mortar", 0.71953125, 0.8347222222222)
+            mortar.special(1, 0.5736979166667, 0.1902777777778)
         elif round == 93:
             mortar.upgrade(["1-0-0", "1-0-1", "1-0-2", "1-0-3", "1-0-4"])
         elif round == 97:
             glue.upgrade(["0-2-5"])
         elif round == 98:
-            boomer = Monkey("boomer", 0.7265625, 0.3194444444444)
+            boomer = Monkey("boomer", 0.7268229166667, 0.3199074074074)
             boomer.target("strong")
             boomer.upgrade(["1-0-0", "2-0-0", "2-0-1", "2-0-2", "2-0-3", "2-0-4"])
-            boomer2 = Monkey("boomer", 0.6640625, 0.3222222222222)
+            boomer2 = Monkey("boomer", 0.6643229166667, 0.3226851851852)
             boomer2.target("strong")
             boomer2.upgrade(["1-0-0", "2-0-0", "2-0-1", "2-0-2", "2-0-3", "2-0-4"])
         elif round == 99:
-            alch3 = Monkey("alch", 0.6338541666667, 0.2111111111111)
+            alch3 = Monkey("alch", 0.6341145833333, 0.2115740740741)
         elif round == 100:
             alch3.upgrade(["1-0-0", "2-0-0", "3-0-0", "3-0-1"])

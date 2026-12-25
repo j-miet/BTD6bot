@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Psi
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -29,8 +30,8 @@ def play(data):
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
             change_autostart()
-            engi = Monkey("engineer", 0.3473958333333, 0.3074074074074)
-            dart = Monkey("dart", 0.3088541666667, 0.412962962963)
+            engi = Monkey("engineer", 0.34765625, 0.3078703703704)
+            dart = Monkey("dart", 0.3091145833333, 0.4134259259259)
             forward()
             end_round(10)
         elif round == 7:
@@ -47,7 +48,7 @@ def play(data):
         elif round == 12:
             end_round(10)
         elif round == 13:
-            hero = Hero(0.0692708333333, 0.612962962963)
+            hero = Hero(0.06953125, 0.6134259259259)
             hero.target("strong")
             end_round(6)
         elif round == 14:
@@ -61,8 +62,8 @@ def play(data):
         elif round == 18:
             end_round(13)
         elif round == 19:
-            heli1 = Monkey("heli", 0.0557291666667, 0.5240740740741)
-            heli1.special(1, 0.2880208333333, 0.6759259259259)
+            heli1 = Monkey("heli", 0.0559895833333, 0.524537037037)
+            heli1.special(1, 0.28828125, 0.6763888888889)
             end_round(2)
         elif round == 20:
             end_round(4)
@@ -81,7 +82,7 @@ def play(data):
         elif round == 26:
             end_round(7)
         elif round == 27:
-            sniper = Monkey("sniper", 0.0619791666667, 0.7518518518519)
+            sniper = Monkey("sniper", 0.0622395833333, 0.7523148148148)
             sniper.upgrade(["1-0-0"])
             sniper.target("strong")
             end_round(12)
@@ -101,7 +102,7 @@ def play(data):
         elif round == 34:
             end_round(14)
         elif round == 35:
-            village1 = Monkey("village", 0.0588541666667, 0.4166666666667)
+            village1 = Monkey("village", 0.0591145833333, 0.4171296296296)
             village1.upgrade(["0-1-0"])
             end_round(13)
         elif round == 36:
@@ -110,7 +111,7 @@ def play(data):
         elif round == 37:
             end_round(17)
         elif round == 38:
-            heli2 = Monkey("heli", 0.0609375, 0.2944444444444)
+            heli2 = Monkey("heli", 0.0611979166667, 0.2949074074074)
             end_round(12)
         elif round == 39:
             heli2.upgrade(["1-0-0", "2-0-0", "2-0-1", "2-0-2"])
@@ -241,7 +242,7 @@ def play(data):
         elif round == 97:
             end_round(12)
         elif round == 98:
-            ninja = Monkey("ninja", 0.2276041666667, 0.4092592592593)
+            ninja = Monkey("ninja", 0.2278645833333, 0.4097222222222)
             ninja.upgrade(["0-0-1", "0-0-2", "0-0-3", "0-0-4"])
             end_round(12)
         elif round == 99:

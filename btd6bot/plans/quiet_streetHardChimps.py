@@ -1,4 +1,5 @@
 """
+[Resolution] 1920x1080
 [Hero] Sauda
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -20,13 +21,13 @@ def play(data):
     while round < END + 1:
         round = Rounds.round_check(round, map_start, data[2])
         if round == BEGIN:
-            hero = Hero(0.309375, 0.3574074074074)
+            hero = Hero(0.3096354166667, 0.3578703703704)
         elif round == 8:
-            wizard = Monkey("wizard", 0.309375, 0.6648148148148)
+            wizard = Monkey("wizard", 0.3096354166667, 0.6652777777778)
         elif round == 9:
             wizard.upgrade(["1-0-0"])
         elif round == 11:
-            druid = Monkey("druid", 0.325, 0.3)
+            druid = Monkey("druid", 0.3252604166667, 0.300462962963)
         elif round == 13:
             wizard.upgrade(["2-0-0"])
         elif round == 15:
@@ -43,7 +44,7 @@ def play(data):
         elif round == 29:
             wizard.upgrade(["3-0-2"])
         elif round == 33:
-            spike = Monkey("spike", 0.4390625, 0.5240740740741)
+            spike = Monkey("spike", 0.4393229166667, 0.524537037037)
         elif round == 34:
             spike.upgrade(["0-1-0", "0-2-0"])
         elif round == 36:

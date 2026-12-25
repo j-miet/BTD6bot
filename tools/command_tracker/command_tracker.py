@@ -60,7 +60,7 @@ def scalar_position(real_x: int, real_y: int) -> tuple[float, float]:
         scalar_x, scalar_y: Coordinates in scalar form.
     """
     ACCURACY = 13
-    scalar_x, scalar_y = round(real_x / WIDTH, ACCURACY), round(real_y / HEIGHT, ACCURACY)
+    scalar_x, scalar_y = round((real_x + 0.5) / WIDTH, ACCURACY), round((real_y + 0.5) / HEIGHT, ACCURACY)
     return scalar_x, scalar_y
 
 
@@ -146,7 +146,7 @@ def add_command(comment_str: str) -> None:
     if len(cmd) == 0:
         print("Empty input")
         return
-    
+
     x, y = str(TrackerVals.ct_x0), str(TrackerVals.ct_y0)
     match cmd[0]:
         case "help":
@@ -156,7 +156,7 @@ def add_command(comment_str: str) -> None:
                 "		args:\n"
                 "		\tvar_name, name\n"
                 "   	\texample:\n"
-                "		 \t-p dart_name dart 0.1 0.5 => dart_name = Monkey(\"dart\", 0.1, 0.5)\n\n"
+                '		 \t-p dart_name dart 0.1 0.5 => dart_name = Monkey("dart", 0.1, 0.5)\n\n'
                 "	-h: place a hero\n"
                 "    	\targs:\n"
                 "		\tvar_name\n"
@@ -166,19 +166,19 @@ def add_command(comment_str: str) -> None:
                 "    	\targs:\n"
                 "  		\tvar_name, upgs_list\n"
                 "    	\texample:\n"
-                "        \t\t-u dart_name [\"1-0-0\",\"2-0-0\"] => dart_name.upgrade([\"1-0-0\",\"2-0-0\"])\n"
+                '        \t\t-u dart_name ["1-0-0","2-0-0"] => dart_name.upgrade(["1-0-0","2-0-0"])\n'
                 "       \t[Note] upgrade list must not contain spaces!\n\n"
                 "	-t: change targeting on monkey/hero\n"
                 "    	\targs:\n"
-                "	  	\tvar_name, target_str. Optional pos argument \"p\" to add mouse location as target x,y\n"
+                '	  	\tvar_name, target_str. Optional pos argument "p" to add mouse location as target x,y\n'
                 "    	\texample:\n"
-                "    	 \t\t-t dart_name strong => dart_name.target(\"strong\")\n"
-                "    	 \t\t-t dart_name strong p => dart_name.target(\"strong\", x=0.1, y=0.1)\n\n"
+                '    	 \t\t-t dart_name strong => dart_name.target("strong")\n'
+                '    	 \t\t-t dart_name strong p => dart_name.target("strong", x=0.1, y=0.1)\n\n'
                 "	-trobo: change targeting on robo monkey's second arm\n"
                 "    	\targs:\n"
                 "	  	\tvar_name, direction, clicks\n"
                 "    	\texample:\n"
-                "    	 \t\t-trobo super left 2 => super.target_robo(\"left\", 2)\n"
+                '    	 \t\t-trobo super left 2 => super.target_robo("left", 2)\n'
                 "       \t[Note] will automatically add cpos_x, cpos_y; remember to remove those afterwards if they"
                 "               \t\t are not needed.\n\n"
                 "	-s: use special ability of monkey/hero\n"
@@ -190,15 +190,15 @@ def add_command(comment_str: str) -> None:
                 "    	\targs:\n"
                 "  		\tvar_name, upgs_list, cpos_x, cpos_y\n"
                 "   	\texample:\n"
-                "        \t\t-ucp dart_name [\"1-0-0\",\"2-0-0\"] 0.5, 0.6\n"
-                "			=> dart_name.upgrade([\"1-0-0\",\"2-0-0\"], cpos_x=0.5, cpos_y=0.6)\n"
+                '        \t\t-ucp dart_name ["1-0-0","2-0-0"] 0.5, 0.6\n'
+                '			=> dart_name.upgrade(["1-0-0","2-0-0"], cpos_x=0.5, cpos_y=0.6)\n'
                 "       \t[Note] upgrade list must not contain spaces!\n\n"
                 "	-tcp: change targeting on monkey/hero by first updating its current position\n"
                 "    	\targs:\n"
                 "	 	\tvar_name, target_str, x, y.\n"
                 "    	\texample:\n"
                 "        \t\t-tcp dart_name first 0.5 0.6 (assuming mouse location is (0.1, 0.1))\n"
-                "			=> dart_name.target(\"first\", x=0.5, y=0.6, cpos_x=0.1, cpos_y=0.1)\n\n"
+                '			=> dart_name.target("first", x=0.5, y=0.6, cpos_x=0.1, cpos_y=0.1)\n\n'
                 "	-scp: use special ability of monkey/hero by first updating its current position\n"
                 "    	\targs:\n"
                 "  		\tvar_name, x, y, cpos_x, cpos_y\n"
@@ -207,13 +207,13 @@ def add_command(comment_str: str) -> None:
                 "       	\t\t=> dart_name.upgrade(1, x=0.1, y=0.2, cpos_x=0.5, cpos_y=0.6)\n\n"
                 "	-c: general commands (not monkey/hero specific)\n"
                 "    	\t-this just writes the text you type. Used for general commands such as\n"
-                "        \tbegin()/begin(\"normal\")\n"
+                '        \tbegin()/begin("normal")\n'
                 "        \tchange_autostart()\n"
                 "        \tend_round(20)\n"
                 "        \tability(1,5)\n"
                 "        \twait(3)\n"
                 "	-l: coordinate location (x,y)\n"
-                "    	\t-can be used with \"click\" command, for example.\n"
+                '    	\t-can be used with "click" command, for example.\n'
                 "\n"
                 "--typing anything else as first argument does nothing.\n"
             )
@@ -222,8 +222,8 @@ def add_command(comment_str: str) -> None:
             if len(cmd[1:]) < 2:
                 print("Need 2 args: var_name, name")
                 return
-            TrackerVals.coordinates_file.write("    " + cmd[1] + " = Monkey(\"" + cmd[2] + "\", " + x + ", " + y + ")\n")
-            print("-> " + cmd[1] + " = Monkey(\"" + cmd[2] + "\", " + x + ", " + y + ")", end="")
+            TrackerVals.coordinates_file.write("    " + cmd[1] + ' = Monkey("' + cmd[2] + '", ' + x + ", " + y + ")\n")
+            print("-> " + cmd[1] + ' = Monkey("' + cmd[2] + '", ' + x + ", " + y + ")", end="")
         case "-h":
             if len(cmd[1:]) < 1:
                 print("Need 1 arg: var_name")
@@ -242,21 +242,21 @@ def add_command(comment_str: str) -> None:
                 return
             if len(cmd[1:]) == 3 and cmd[3] == "p":
                 TrackerVals.coordinates_file.write(
-                    "    " + cmd[1] + ".target(\"" + cmd[2] + "\", x=" + x + ", y=" + y + ")\n"
+                    "    " + cmd[1] + '.target("' + cmd[2] + '", x=' + x + ", y=" + y + ")\n"
                 )
-                print("-> " + cmd[1] + ".target(\"" + cmd[2] + "\", x=" + x + ", y=" + y + ")", end="")
+                print("-> " + cmd[1] + '.target("' + cmd[2] + '", x=' + x + ", y=" + y + ")", end="")
             else:
-                TrackerVals.coordinates_file.write("    " + cmd[1] + ".target(\"" + cmd[2] + "\")\n")
-                print("-> " + cmd[1] + ".target(\"" + cmd[2] + "\")", end="")
+                TrackerVals.coordinates_file.write("    " + cmd[1] + '.target("' + cmd[2] + '")\n')
+                print("-> " + cmd[1] + '.target("' + cmd[2] + '")', end="")
         case "-trobo":
             if len(cmd[1:]) < 2:
                 print("Need 3 args: var_name, direction, clicks")
                 return
             TrackerVals.coordinates_file.write(
-                "    " + cmd[1] + ".target_robo(\"" + cmd[2] + "\", " + cmd[3] + ", cpos_x=" + x + ", cpos_y=" + y + ")\n"
+                "    " + cmd[1] + '.target_robo("' + cmd[2] + '", ' + cmd[3] + ", cpos_x=" + x + ", cpos_y=" + y + ")\n"
             )
             print(
-                "-> " + cmd[1] + ".target_robo(\"" + cmd[2] + "\", " + cmd[3] + ", cpos_x=" + x + ", cpos_y=" + y + ")",
+                "-> " + cmd[1] + '.target_robo("' + cmd[2] + '", ' + cmd[3] + ", cpos_x=" + x + ", cpos_y=" + y + ")",
                 end="",
             )
         case "-s":
@@ -280,9 +280,9 @@ def add_command(comment_str: str) -> None:
             TrackerVals.coordinates_file.write(
                 "    "
                 + cmd[1]
-                + ".target(\""
+                + '.target("'
                 + cmd[2]
-                + "\", x="
+                + '", x='
                 + cmd[3]
                 + ", y="
                 + cmd[4]
@@ -295,9 +295,9 @@ def add_command(comment_str: str) -> None:
             print(
                 "-> "
                 + cmd[1]
-                + ".target(\""
+                + '.target("'
                 + cmd[2]
-                + "\", x="
+                + '", x='
                 + cmd[3]
                 + ", y="
                 + cmd[4]
@@ -355,7 +355,7 @@ def add_command(comment_str: str) -> None:
         case _:
             print("--Nothing was added--")
             return
-    
+
     print(" added to commands.txt")
 
 

@@ -34,7 +34,7 @@ section.
 ---
 #### [Update status]
 
-- Latest version of bot is **1.4.0** which matches BTD6's *Update 58*. 
+- Latest version of bot is **1.4.1** which matches BTD6's *Update 58*. 
 
     => Release notes can be found [here](https://github.com/j-miet/BTD6bot/releases/tag/v1.4.0)
     - For now, bot is planned to be updated after each major game update. These **updates** are marked as `1.X.0`
@@ -47,45 +47,24 @@ section.
 #### [Supported display resolutions]
 
 - Resolutions with **16:9 aspect ratio are recommended** as bot can easily scale mouse/text locations between 
-similar interfaces. For the absolutely best experience, 1920x1080 is recommended; see the 
-**"Current Issue with placement system"** part below.
+similar interfaces. 
+    - For the absolutely best experience, use the specific resolution that game plan was recorded on. This mostly means 
+    **1920x1080** because that's what most plans use. While bot can handle resolution scaling + handles small errors by 
+    trying different pixel offsets, this might not be enough for the most complex plans where placements are very 
+    precise. 
+    - For simpler game plans and basic farming setup, feel free to use any 16:9 resolution. You can always change to 
+    1920x1080 (or whatever the game plan uses) temporarily and otherwise keep using your own resolution e.g. 2560x1440.
 - With ultrawide resolutions, game seems to restrict in-game area into a 16:9 box and extend unused space with border
 texture. With some adjustments bot should work just fine (but this has not been tested). 
 - For an arbitrary aspect ratio, game is likely to add or remove vertical/horizontal border textures and change 
 button/text locations during gameplay. Bot has two solutions for this:
-    1. use windowed mode and try to force the game into 16:9 resolution using launch arguments 
-        - useful if your OS doesn't support 16:9 natively
-    2. game border shifting + manually re-recording all location (*very tedious*)
-        - for borders: check manually the pixel widths/heights of border textures, then add this offset using 'in-game 
+    1. Use windowed mode and try to force the game into 16:9 resolution using launch arguments. 
+        - Useful if your OS doesn't support 16:9 natively.
+    2. Game border shifting + manually re-recording all location (*very tedious*)
+        - For borders: check manually the pixel widths/heights of border textures, then add this offset using 'in-game 
         resolution shift' setting.
-        - for locations: record all static coordinate locations on your current resolution and replace existing custom 
-        values: <u>this requires a lot of work</u>
-
-**== Current Issue with placement system ==**  
-Even if you use resolution with 16:9 aspect ratio, it will not guarantee bot works as expected. Problem is that 
-converting to different resolution will always apply a rounding error. This might not matter in majority of cases but if 
-a monkey is positioned pixel-perfectly, even a 1px offset error can move it 1. into wrong position or 2. move it's 
-position inside an area where monkeys cannot be placed.
-
-**-- "Temporary" Fix --**  
-You should try to use 1920x1080 res for hardest chimps plans because they might require high 
-placement precision and original game plans were designed/tested on this setting. So if your monitor uses higher 
-resolution, simply set BTD6 in-game resolution as 1920x1080 + enable custom resolution for bot and set width as 1920, 
-height as 1080. For resolutions below 1920x1080, keep using whatever 16:9 resolution you already had.
-
-For other stuff like casual farming, this shouldn't be an issue really so using different 16:9 resolutions such as 
-2560x1440 is fine.
-
-**-- About the actual fix --**  
-Goal is to fix this before bot version 1.5.0 (which should arrive some time after Game Update 59). However even after 
-the fix, the updated placement system might not be 100% accurate compared to 1920x1080. Problem is: new offset-based 
-placement would be slower on average and current plans would most likely require additional adjustments, some of them 
-complete rewrites. 
-
-Not only this, last time I properly tested all game plans was Update 54 (bot's 1.0.0 release) so chances are some of 
-the existing game plans are outdated anyway, no matter what resolution is used. However, I have no interest in updating 
-all game plans anytime soon: this process gets very repetitive and boring after a while. Also it's very time consuming 
-to verify that harder chimps plans can be completed consistently with minimal retries.
+        - For locations: record all static coordinate locations on your current resolution and replace existing custom 
+        values: <u>this requires a lot of work</u>.
 
 ---
 
@@ -147,7 +126,7 @@ Therefore, new stuff depends mostly on what features/changes BTD6 does. This usu
 **Plan file updates:** don't except frequent updates anymore. 
 Thing is, this process was naturally easier to do back when total plan count was smaller, but now that there are 
 over 100 plan files, it takes a lot of time to test and possibly update/rewrite the strats for all of 
-them.
+them. Not only this, the hardest advanced/expert chimps plans can be very tedious to test and fix because of rng.
 
 
 ## Table of contents
@@ -184,10 +163,19 @@ them.
 
 # <u>Features</u>
 
-- [Tested on `1920x1080` resolution + `fullscreen`, with around `90-144` constant fps; normally 144, but with more
- stuff on screen it could go all the way down to ~90]  
-**All maps on CHIMPS difficulty are supported**. As bot is required to finish any plan in 
-one go, this also means CHIMPS includes **black medal/border**.
+- **[Tested on `1920x1080` resolution + `fullscreen`, with around `90-144` constant fps; normally 144, but with more
+ stuff on screen it could go all the way down to ~90]:**
+
+    Bot comes with over 100 different game plans for various map/difficulty/game mode combinations.
+    - As bot is required to finish any plan in one go, any CHIMPS plans also include **black medal/border**.
+    - <u>**However:**</u> updating game plans takes a lot of time so this process is no longer done frequently. 
+    Make sure to check what the **[Game Version]** value is for current 
+    plan. Outdated version doesn't necessarily mean bot cannot complete that plan on current update of BTD6. It just 
+    specifies the last version where it was confirmed to work with 100% certainty. Do note that harder chimps plans in
+    particular have some rng so a failure or two won't confirm this immediately.
+
+    => Feel free to test a game plan a few times: if it seems to fail constantly on same round and [Game Version] value 
+    doesn't match the current game update, chances are it's outdated and broken.
 
 - Graphical user interface (**GUI**) made with Python's build-in Tkinter library. Very simple when it comes to visuals,
 but easy to use. Here are some of the properties:
@@ -227,7 +215,8 @@ but easy to use. Here are some of the properties:
     work, but similarly to windowed mode, could face some accuracy issues
     - other non-16:9 resolutions are technically possible, but require a lot of setup
 
-- Support for creating custom plan files. Plans include all the commands bot performs on each round until a map is finished. 
+- Support for creating custom plan files. Plans include all the commands bot performs on each round until a map is 
+finished. 
 
     - Note that commands are Python code so plan files are stored in **.py** format. In particular, monkeys and heroes 
     are custom class objects because this makes implementing new features for them much easier. It also simplifies 
@@ -505,7 +494,8 @@ You should quickly read the "Instructions" but here's the important parts:
 - You can scroll hotkey panel down to find more hotkeys
 - supported keys:
     - letters a-z, digits 0-9, most general character keys like +, -, *, § etc.
-        - **There are however non-functional char inputs**: for example, the "/" input above numpad shows in-game as "NumpadDivide" yet hotkey API treats it as "-".
+        - **There are however non-functional char inputs**: for example, the "/" input above numpad shows in-game as 
+        "NumpadDivide" yet hotkey API treats it as "-".
     - numpad keys 0-9; these show up as <96> to <105>
     - modifier keys; these are displayed as Key.keyname e.g. Key.ctrl
 - Some keys like § might get displayed weirdly but should still work
@@ -1212,9 +1202,9 @@ which use delta matching | substring matching. For example, monkey placements an
 finding current round number uses substring matching.
 
 - **Auto-adjust ocr upgrade data the next time a plan is run**: <u>This was already introduced under
-[first-time setup](#settings-update-resolution-and-enable-ocr-auto-adjust)</u>. Updates all upgrade ocr values based on current
-resolution settings. As bot uses upgrade labels to determine whether is has successfully upgraded a monkey or has to 
-keep on trying, these texts must be as precisely readable as possible. 
+[first-time setup](#settings-update-resolution-and-enable-ocr-auto-adjust)</u>. Updates all upgrade ocr values based 
+on current resolution settings. As bot uses upgrade labels to determine whether is has successfully upgraded a monkey 
+or has to keep on trying, these texts must be as precisely readable as possible. 
 
     The settings uses following fields:
     - `res="width"x"height"`; where "width", "height" are based on your own resolution.
@@ -1224,7 +1214,10 @@ keep on trying, these texts must be as precisely readable as possible.
     - `shift=0x0` or some other custom value if you attempt to use a non-16:9 resolution.
     - `monkeys=all` for all monkeys. Specific names for one or more checks, each separated by a comma `,`.
         - Example: `monkeys=dart, sniper, super, village`.
-    - `delta=4` is default value to be subtracted from base number on each ocr string's delta. Accepted values are integers on the interval [1, 9]. So for each N the final delta is `DELTA - 0.01*N`. So this value is like an external, static delta value that's applied after the detected ocr value, and produces the final delta value that bot uses.
+    - `delta=4` is default value to be subtracted from base number on each ocr string's delta. Accepted values are 
+    integers on the interval [1, 9]. So for each N the final delta is `DELTA - 0.01*N`. So this value is like an 
+    external, static delta value that's applied after the detected ocr value, and produces the final delta value that 
+    bot uses.
 
     For upgrades, bot has three cases:
 
@@ -1391,6 +1384,7 @@ Now, open your plan file. It looks like this:
 
 ```python 
 """
+[Resolution] -
 [Hero] -
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -1416,7 +1410,8 @@ def play(data):
 First remove the two comment lines starting with ''' symbols (not the """) so bot is able to execute plan code:
 
 ```python
-"""  
+"""
+[Resolution] -
 [Hero]  
 [Monkey Knowledge] -
 -------------------------------------------------------------
@@ -1442,7 +1437,39 @@ This is about the minimal code needed to run a plan file. To quickly summarize w
 - Plan files start with a block of text wrapped in triple quotes `"""`. Everything inside quotes is treated as info
 for current plan: it will be displayed both under main and queue windows. It consists of 4 entries:
 
-    1. [Hero] which is the hero used for this plan. For example, if you wanted to use Quincy, you simply leave one empty
+    1. [Resolution] is the resolution you recorded all positions. Currently it has only one purpose: tell bot whether 
+    it should use direct coordinate position for tower placements, or if it should try to nudge these positions to 
+    with another one in case initial one is invalid. 
+    
+        You can give it one of the two values:
+        1. Actual resolution in `WidthxHeight` format e.g. `[Resolution] 1920x1080`.
+        2. Just a dash i.e. `[Resolution] -`, or drop the entire resolution line altogether.
+
+        What do these do:
+        1. Use just direct positions or allow also pixel offsets:
+            - If bot uses same resolution what current plan has, it will use direct tower placements. This is always 
+            more efficient: it's adviced you write the original resolution even if you are unlikely to use other ones.
+            - If bot runs on a different resolution setting, it will also use pixel offsets around its original 
+            position. Sometimes, coordinates can end up in invalid locations after resolutions are changed: this 
+            prevents such failures, but will also make placement logic similar to brute-forcing. While offsets are not 
+            always required, all it takes is a single poorly scaled position, and bot gets stuck until it fails.
+        2. Always default to direct positioning, no matter the bot resolution:
+            - Using a dash (`-`) or leaving the resolution field out defaults to direct positions.
+            - Good when all monkeys are carefully positioned and there's plenty of wiggle room between any monkey and 
+            an inaccessable placement area. Plenty is subjective: the more, the better. Just 1 pixel should be enough 
+            in most cases, but if no pixel-perfect positioning is required, try to nudge the monkey at least 1-3 pixels 
+            further away.
+            - Example: all expert maps on **easy, standard** use this: these plans have been designed for `Farm Mode` 
+            and must be very simple and rng-free. There's always plenty of room around each monkey so offsets are 
+            unnecessary, no matter the resolution used.
+        
+        **TL;DR: Which should I use in my plan:** 
+        - Use resolution value `[Resolution] XxY`, it's always the best and simplest for keeping compatibility if you 
+        or someone else decides to run the plan on a different resolution.
+        - If you've made sure the plan can operate exactly the same, no matter what resolution is used, then 
+        `[Resolution] -` is also valid.
+        
+    2. [Hero] which is the hero used for this plan. For example, if you wanted to use Quincy, you simply leave one empty
     space, then type Quincy:
 
             [Hero] Quincy
@@ -1450,9 +1477,9 @@ for current plan: it will be displayed both under main and queue windows. It con
         Names are not case sensitive so `[Hero] quincy` would also work. All available heroes can be 
         found [here](#heroes-1).  
         If your plan does not need a hero, use a dash instead i.e. `[Hero] -`
-    2. [Monkey knowledge] states if plan requires monkey knowledge. Use `[Monkey knowledge] Yes` if yes or 
+    3. [Monkey knowledge] states if plan requires monkey knowledge. Use `[Monkey knowledge] Yes` if yes or 
     `[Monkey knowledge] -` if not. To give information on required mk, see 4.
-    3. List of required monkeys and <u>highest</u> crosspaths.  
+    4. List of required monkeys and <u>highest</u> crosspaths.  
 
         Examples: 
 
@@ -1470,7 +1497,7 @@ for current plan: it will be displayed both under main and queue windows. It con
             beast 0-0-5
         You can write all the requirements without separating categories, but in above example, primary/military/support
         are separated by empty line each.
-    4. General info: here you can write anything you'd like the user to know about e.g. monkey knowledge
+    5. General info: here you can write anything you'd like the user to know about e.g. monkey knowledge
     requirements (list them or give a general explanation) or just comment something.
     Example:
 
@@ -1485,8 +1512,9 @@ for current plan: it will be displayed both under main and queue windows. It con
         Text will auto-wrap in gui menu so, while not recommended, you could also just write all of this on a single 
         row.
 
-    With sections 1.-4. combined, here's a simple info text example:
+    With sections 1.-5. (i.-v.) combined, here's a simple info text example:
 
+        [Resolution] 1920x1080
         [Hero] Quincy
         [Monkey Knowledge] -
         -------------------------------------------------------------
@@ -1500,7 +1528,7 @@ for current plan: it will be displayed both under main and queue windows. It con
         this is a test plan and this is a comment
         comments can span multiple rows
 
-    *For better examples, you should check other existing plans in plans folder*.
+    *For better examples, you should check other existing plans in `plans` folder*.
 
     Info will also display current plan file name without the .py suffix, and current game version value if it exists.
     To set a version value, you need to open Settings and 
@@ -1533,8 +1561,8 @@ This block is Python code. It includes
 - initialization through menu_start.load; select hero, map, difficulty and game mode
 - set a starting point to track total time
 - and finally, the main round loop: this begins from round BEGIN (value depends of difficulty and game mode) and
-continues until you finish final round (reach END+1). After it does checks and updates "round" value, it matches
-this to corresponding if/elif block to perform command for that round.
+continues until you finish final round (reach END+1). After checking and updating "round" value, it matches
+this to corresponding if/elif block to perform command sequence for that round.
 
 Thus, you only need to interact with the part starting from
     
@@ -1584,8 +1612,9 @@ On a special case, you can just use the first if-block
 ```
 to include all commands. This is used in **deflation mode**, but you could technically use this on every single game
 mode.
-- If you do end using this on **non-deflation game modes (= don't use this on deflation plans!)**, for example in 
-apopalypse because you can't bother tracking each round (understandable because pausing is disabled), you should **ALWAYS** write
+- If you do end up using this on **non-deflation game modes (= don't use this on deflation plans!)**, for example in 
+apopalypse because you can't bother tracking each round (understandable because pausing is disabled), you should 
+**ALWAYS** write
 
     ```python
         round = END
@@ -1922,9 +1951,13 @@ rounds because bot will falsely detect it has falled behind in rounds and tries 
 **This rarely becomes a problem**, but if it happens, it could cause serious issues, as bot uses abilities before their
 intended rounds/timings. 
 
-    A good example of this would be *<u>Erosion</u>* map: here, lot of end game defense is likely concentrated in the 
+    A good example of this would be advanced map *Erosion*: here, lot of end game defense is likely concentrated in the 
     remaining ground located top right. Not only this, all bloons move around this area during final rounds as well. 
     Combined, bloons and lot of projectiles flying around round text might create detection issues. 
+
+    If this happens, the most robust fix is to end rounds manually and add a lot of timers. Yes, it can be tedious to 
+    time everything manually (+ add a few extra seconds to act as a buffer for safety purposes), but at least the 
+    plan works!
     
     **So just be aware that this issue can exist, but majority of time you don't need to concern yourself with it!**
 
@@ -1945,7 +1978,7 @@ Use these values when placing a new monkey with `Monkey(name, pos_x, pos_y)` com
 | desperado | dartling      | skywarden     |
 
 
-**1**: If you plan to use `wingmonkey` monkey knowledge, see [Targeting](#targeting) (**2**).
+**1**: If you plan to use `wingmonkey` monkey knowledge, see [Targeting](#targetingchoices) (**2**).
 
 <p id="heronames"><h2>Heroes</h2></p>
 
@@ -2020,7 +2053,8 @@ use `special(1, x, y)` afterwards.
 This section covers how to add new content for `BTD6bot`. 
 
 Some Python knowledge is required. 
-You should also use a code editor like VS Code for optimal experience.
+You should probably use a code editor with highlighting for optimal experience, just a simple text coloring makes 
+writing and editing more enjoyable.
 
 ---
 
@@ -2355,4 +2389,4 @@ separated.
 - State your issue in your own words. If possible try to explain what you did before the issue happened. No need to be 
 super-detailed, just the general details are enough.
 - If there was an error message or other type of text that indicates this wasn't supposed to happen, please include it.
-    - Mention your operating system. Usually this can easily be interpreted from the context but not always.
+    - Mention your operating system. Usually this can easily be interpreted from the context, but not always.

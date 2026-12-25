@@ -18,8 +18,8 @@ _sc_winsize: tuple[int, int]
 
 
 def scalar_position(
-    real_x: float,
-    real_y: float,
+    real_x: int,
+    real_y: int,
 ) -> tuple[float, float]:
     """Pixel coordinates to decimals. Can change accuracy of output and choose desired screen resolution.
 
@@ -30,8 +30,9 @@ def scalar_position(
     Returns:
         scalar_x, scalar_y: Converted scalar coordinates as a tuple.
     """
-    scalar_x = round((real_x - _sc_tl_pos[0]) / _sc_winsize[0], ACCURACY)
-    scalar_y = round((real_y - _sc_tl_pos[1]) / _sc_winsize[1], ACCURACY)
+    # Add +0.5 to center the pixel. This removes bias if the scaling is done in the opposite direction (decimal->pixel).
+    scalar_x = round((real_x - _sc_tl_pos[0] + 0.5) / _sc_winsize[0], ACCURACY)
+    scalar_y = round((real_y - _sc_tl_pos[1] + 0.5) / _sc_winsize[1], ACCURACY)
     return scalar_x, scalar_y
 
 
@@ -124,7 +125,7 @@ def run() -> None:
             else:
                 print("Invalid top-left input, returning to mode selection.")
                 continue
-            
+
             _sc_tl_pos = int(tl_pos[0].strip()), int(tl_pos[1].strip())
             input_str = input(
                 "Now give your game window resolution.\n"

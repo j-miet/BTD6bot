@@ -28,7 +28,7 @@ import utils.plan_data
 _maindata.maindata["debug"]["time_limit"] = 5
 
 bot_thread: threading.Thread
-bot_thread_active: bool
+bot_thread_active: bool = False
 
 PLANS = utils.plan_data.read_plans()
 
@@ -62,7 +62,6 @@ def exit(key: Key | KeyCode | None) -> None:
     elif key == Key.f8:
         if bot_thread_active:
             gui_tools.terminate_thread(bot_thread)
-
 
 
 def run_plan(plan_name: str, debug_mode: str, start_round: int = -1, start_herolvl=-1) -> None:
