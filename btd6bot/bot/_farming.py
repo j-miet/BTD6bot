@@ -4,6 +4,7 @@ from __future__ import annotations
 import sys
 import time
 
+import pyautogui
 from pynput import keyboard
 
 from bot import _maindata, kb_mouse, menu_start
@@ -91,7 +92,7 @@ def select_rewardplan() -> str:
     time.sleep(0.4)
     # types "/COLLECTIONEVENT" to search bar, this shows map for each difficulty with collection reward enabled.
     if sys.platform == "darwin":
-        pyautogui.write(map_str)
+        pyautogui.write("/COLLECTIONEVENT")
     else:
         keyboard.Controller().type("/COLLECTIONEVENT")
 
