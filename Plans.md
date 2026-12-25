@@ -1,4 +1,4 @@
-# Supported game plans (Last updated 2026-12-24)
+# Supported game plans (Last updated 2026-12-25)
 
 - this list is auto-updated using ``scripts/update_plans.py``
 - all implemented plans are listed. Each game mode includes
@@ -103,7 +103,7 @@
 - Easy
 	- [Standard](btd6bot/plans/#ouchEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -297,7 +297,7 @@
 - Easy
 	- [Standard](btd6bot/plans/bloody_puddlesEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -529,7 +529,7 @@
 - Easy
 	- [Standard](btd6bot/plans/dark_castleEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -602,7 +602,7 @@
 - Easy
 	- [Standard](btd6bot/plans/dark_dungeonsEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -787,13 +787,13 @@
 - Easy
 	- [Standard](btd6bot/plans/flooded_valleyEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
 			===Monkeys & upgrades required===
 			sub 0-2-1
-			boat 5-0-2
+			boat 4-0-2
 			_______________________________________
 			
 - Hard
@@ -875,7 +875,7 @@
 - Easy
 	- [Standard](btd6bot/plans/glacial_trailEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1035,13 +1035,12 @@
 - Easy
 	- [Standard](btd6bot/plans/infernalEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
 			===Monkeys & upgrades required===
-			sniper 0-2-4
-			heli 3-0-2
+			sniper 2-2-4
 			_______________________________________
 			
 - Medium
@@ -1323,7 +1322,7 @@
 - Easy
 	- [Standard](btd6bot/plans/muddy_puddlesEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1571,7 +1570,7 @@
 - Easy
 	- [Standard](btd6bot/plans/quadEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -1664,7 +1663,7 @@
 - Easy
 	- [Standard](btd6bot/plans/ravineEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2131,7 +2130,7 @@
 - Easy
 	- [Standard](btd6bot/plans/tricky_tracksEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] -
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
@@ -2277,7 +2276,7 @@
 - Easy
 	- [Standard](btd6bot/plans/workshopEasyStandard.py)
 
-			[Resolution] 1920x1080
+			[Resolution] -
 			[Hero] Sauda
 			[Monkey Knowledge] -
 			-------------------------------------------------------------
